@@ -39,7 +39,7 @@ Not included: the corpora (regenerated exactly by the builder from the stated se
 
 ## Environment
 
-Python 3.11 with the pins in `requirements.txt` (the runs used Ubuntu 22.04 under WSL2). The generators were trained on an NVIDIA RTX 2070 SUPER with PyTorch 2.3.1 and CUDA 12.1; everything else runs on a CPU. GPU training is not bit-reproducible (cuDNN), so retrained generators give slightly different windows; the trained weights used in the paper are archived on Zenodo: **(Zenodo DOI to be added)** (place them under `models/phase3/` to reproduce the generator arms exactly). MLflow is optional: pass `--no-mlflow` to any script that logs to it.
+Python 3.11 with the pins in `requirements.txt` (the runs used Ubuntu 22.04 under WSL2). The generators were trained on an NVIDIA RTX 2070 SUPER with PyTorch 2.3.1 and CUDA 12.1; everything else runs on a CPU. GPU training is not bit-reproducible (cuDNN), so retrained generators give slightly different windows; the trained weights used in the paper are archived on Zenodo: **https://doi.org/10.5281/zenodo.XXXXXXX** (place them under `models/phase3/` to reproduce the generator arms exactly). MLflow is optional: pass `--no-mlflow` to any script that logs to it.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
