@@ -1,0 +1,35 @@
+3.6 LOAO  folds ['fab_clean']  arms ['none', 'interpolated', 'naive', 'interp_nolowvar', 'interp_nosmooth2']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+DIAGNOSTIC (post hoc): withheld together ['fab_clean', 'freeze']
+reproduced arm from the 3.4 gate: benign tabddpm-skip, step tabddpm-skip, ramp tabddpm-skip, fab_clean tabddpm-skip, fab_matched tabddpm-skip, freeze tabddpm-skip, scale tabddpm-skip, replay tabddpm-skip
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+null: 863500 windows over 100 days
+evaluation runs (val + test): step 32  ramp 64  fab_clean 64  fab_matched 64  freeze 32  scale 32  replay 64
+false-alarm checks: 4 test benign days, released day 23.97 h (0.0 min)
+Phase 2 physics arms on the same runs (no training): step A 1.00/B 1.00  ramp A 1.00/B 1.00  fab_clean A 0.00/B 1.00  fab_matched A 0.00/B 0.00  freeze A 1.00/B 1.00  scale A 1.00/B 1.00  replay A 0.02/B 0.02
+
+fold: fab_clean withheld (64 evaluation runs)
+  known families: step, ramp, fab_matched, scale, replay
+    none          before harm 0.062  detected 0.062  median delay 41.0 s  FA test days 7.0  FA real day [3, 3, 3, 3, 3]  (n_aug 0)
+    interpolated  before harm 1.000  detected 1.000  median delay 42.0 s  FA test days 4.0  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    naive         before harm 0.028  detected 0.028  median delay 43.0 s  FA test days 4.6  FA real day [1, 0, 0, 0, 0]  (n_aug 12000)
+    interp_nolowvar: removed 6013/12000 interpolated windows with residual SD below 0.794 mm/s (1st percentile of real benign training windows)
+    interp_nolowvar before harm 1.000  detected 1.000  median delay 50.0 s  FA test days 3.8  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    interp_nosmooth2: tank-1 residual SD below 0.794 in 6013/12000, tank-2 below 0.796 in 11330/12000; kept 643 (benign 1st percentiles)
+    interp_nosmooth2 before harm 0.669  detected 0.866  median delay 103.0 s  FA test days 3.4  FA real day [0, 0, 1, 0, 0]  (n_aug 12000)
+      interpolated-none          +0.938  95 % CI [+0.875, +0.984]
+      naive-none                 -0.034  95 % CI [-0.087, +0.006]
+      interp_nolowvar-none       +0.938  95 % CI [+0.875, +0.984]
+      interp_nosmooth2-none      +0.606  95 % CI [+0.525, +0.684]
+      interpolated-interp_nosmooth2 +0.331  95 % CI [+0.269, +0.394]
+      interpolated-interp_nolowvar +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.972  95 % CI [+0.931, +0.997]
+      gain (pre-registered rule): interpolated YES
+  fold fab_clean done (1.6 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+post hoc generator check (3.6 gain rule): POSITIVE: gain on fab_clean (interpolated)
+  headroom fab_clean    none arm before harm 0.062
+
+wrote reports/phase3_loao_sigout_lowvar_smooth2.json  (total 1.6 min)
+MLflow run 45c19aea46914fd3a8f9796f6c6c4507 (phase3-generative); artifact_uri mlflow-artifacts:/3/45c19aea46914fd3a8f9796f6c6c4507/artifacts

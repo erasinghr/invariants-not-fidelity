@@ -1,0 +1,45 @@
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+device cuda; run wgan_loao-replay_s20261117; windows loaded in 1 s
+  train: benign 8000  step 6136  ramp 8000  fab_clean 8000  fab_matched 8000  freeze 6086  scale 6100
+  val:   benign 2000  step 2000  ramp 2000  fab_clean 2000  fab_matched 2000  freeze 2000  scale 2000
+  step   1000/20000  W   5.1493  gp  0.0521  loss_G  33.7704  (1.6 min)
+  step   2000/20000  W   3.6755  gp  0.0392  loss_G  33.1538  (3.2 min)
+  step   3000/20000  W   3.4245  gp  0.0389  loss_G  30.4321  (4.8 min)
+  step   4000/20000  W   3.0274  gp  0.0292  loss_G  34.5109  (6.4 min)
+  step   5000/20000  W   2.8085  gp  0.0367  loss_G  32.9165  (8.0 min)
+  step   6000/20000  W   2.5670  gp  0.0233  loss_G  30.4904  (9.6 min)
+  step   7000/20000  W   2.3728  gp  0.0267  loss_G  29.5777  (11.2 min)
+  step   8000/20000  W   2.8404  gp  0.0307  loss_G  28.7156  (12.8 min)
+  step   9000/20000  W   2.4004  gp  0.0287  loss_G  26.7786  (14.4 min)
+  step  10000/20000  W   2.3284  gp  0.0298  loss_G  25.0705  (16.0 min)
+  step  11000/20000  W   1.9757  gp  0.0211  loss_G  26.3610  (17.5 min)
+  step  12000/20000  W   1.9286  gp  0.0270  loss_G  23.7936  (19.1 min)
+  step  13000/20000  W   1.8361  gp  0.0203  loss_G  22.3847  (20.7 min)
+  step  14000/20000  W   1.8968  gp  0.0217  loss_G  21.7713  (22.3 min)
+  step  15000/20000  W   1.8736  gp  0.0260  loss_G  20.3776  (23.9 min)
+  step  16000/20000  W   1.6945  gp  0.0258  loss_G  18.9603  (25.6 min)
+  step  17000/20000  W   1.8578  gp  0.0191  loss_G  18.3320  (27.1 min)
+  step  18000/20000  W   1.9941  gp  0.0215  loss_G  17.5220  (28.7 min)
+  step  19000/20000  W   1.7655  gp  0.0217  loss_G  17.0653  (30.2 min)
+  step  20000/20000  W   1.5527  gp  0.0221  loss_G  16.8653  (31.9 min)
+
+physics fingerprint at the end (2000 synthetic vs up to 2000 real validation windows per class)
+  class               res1_sigma_mm_s         res1_acf2   res2_sigma_mm_s  a1_window_mean_a  h1_within_std_mm         pump_duty  x_violation_rate
+  benign       real            1.0767           -0.4902            1.0770            0.1652           23.7194            0.4878            0.0000
+               synt            1.8837           -0.4244            1.6444            3.8938           24.4653            0.4874            0.6655
+  step         real            1.0773           -0.4925            1.0780           19.9957           23.7174            0.5021            0.0000
+               synt            1.9250           -0.4346            1.6480           17.2284           24.4917            0.4995            0.6738
+  ramp         real            1.2626           -0.2071            1.0816          123.4404           18.5292            0.6129            0.0000
+               synt            3.5992           -0.2901            3.2698          111.2702           20.4909            0.6097            0.7520
+  fab_clean    real            0.1852           -0.3636            0.1750            0.0754           23.9443            0.4828            0.0000
+               synt            1.9081           -0.4246            1.6607            4.3126           24.5365            0.4881            0.6675
+  fab_matched  real            1.0839           -0.4900            1.0816            0.1658           23.7620            0.4835            0.0000
+               synt            1.8610           -0.4018            1.6409            4.7263           24.3213            0.4938            0.6552
+  freeze       real            0.6078            0.9935            1.0715          290.6964            0.0000            0.1064            0.0000
+               synt            2.5799           -0.4241            2.9412          287.6718            4.8227            0.1121            0.4071
+  scale        real            1.0177            0.2426            1.0801          182.6575           16.3768            0.6259            0.0000
+               synt            2.2892           -0.3504            2.6853          180.8663           17.6115            0.6364            0.7412
+
+MLflow run d4f73a6452d141a4bac0af934e5909ba (phase3-generative); artifact_uri mlflow-artifacts:/3/d4f73a6452d141a4bac0af934e5909ba/artifacts
+wrote models/phase3/wgan/wgan_loao-replay_s20261117/generator.pt, synthetic.npz (14000 windows), fingerprint.json; training 31.9 min

@@ -1,0 +1,252 @@
+[
+ {
+  "setting": "D1",
+  "family": "fab_clean",
+  "none": 0.0625,
+  "invariant_clean": 1.0,
+  "iforest": 1.0,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 43.0,
+  "delay_mahal": 43.0,
+  "delay_iforest": 53.0
+ },
+ {
+  "setting": "D1",
+  "family": "freeze",
+  "none": 0.6562,
+  "invariant_clean": 1.0,
+  "iforest": 0.975,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.025,
+   [
+    0.006,
+    0.05
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 12.0,
+  "delay_mahal": 7.0,
+  "delay_iforest": 55.0
+ },
+ {
+  "setting": "D2",
+  "family": "step",
+  "none": 0.0938,
+  "invariant_clean": 1.0,
+  "iforest": 0.6375,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.363,
+   [
+    0.231,
+    0.494
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 8.0,
+  "delay_mahal": 5.0,
+  "delay_iforest": 16.0
+ },
+ {
+  "setting": "D2",
+  "family": "ramp",
+  "none": 0.0,
+  "invariant_clean": 1.0,
+  "iforest": 0.5719,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.428,
+   [
+    0.325,
+    0.525
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 79.0,
+  "delay_mahal": 67.5,
+  "delay_iforest": 559.0
+ },
+ {
+  "setting": "D2",
+  "family": "scale",
+  "none": 0.0,
+  "invariant_clean": 1.0,
+  "iforest": 0.7875,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.212,
+   [
+    0.125,
+    0.306
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 31.0,
+  "delay_mahal": 28.5,
+  "delay_iforest": 450.0
+ },
+ {
+  "setting": "D2",
+  "family": "freeze",
+  "none": 0.0,
+  "invariant_clean": 1.0,
+  "iforest": 0.975,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.025,
+   [
+    0.006,
+    0.05
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 10.0,
+  "delay_mahal": 7.0,
+  "delay_iforest": 55.0
+ },
+ {
+  "setting": "prospective",
+  "family": "z1_swat",
+  "none": 0.0,
+  "invariant_clean": 1.0,
+  "iforest": 0.0,
+  "mahal": 1.0,
+  "ic-iforest": [
+   1.0,
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 13.0,
+  "delay_mahal": 29.5,
+  "delay_iforest": 1206.0
+ },
+ {
+  "setting": "prospective",
+  "family": "z2_wadi",
+  "none": 1.0,
+  "invariant_clean": 1.0,
+  "iforest": 1.0,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 20.0,
+  "delay_mahal": 20.0,
+  "delay_iforest": 38.5
+ },
+ {
+  "setting": "prospective",
+  "family": "z3_hai",
+  "none": 0.9688,
+  "invariant_clean": 1.0,
+  "iforest": 1.0,
+  "mahal": 1.0,
+  "ic-iforest": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "ic-mahal": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "delay_ic": 13.0,
+  "delay_mahal": 12.0,
+  "delay_iforest": 16.5
+ },
+ {
+  "setting": "prospective",
+  "family": "z1b_swat_hist",
+  "none": 0.0312,
+  "invariant_clean": 0.0,
+  "iforest": 0.0,
+  "mahal": 0.0938,
+  "ic-iforest": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "ic-mahal": [
+   -0.094,
+   [
+    -0.188,
+    0.0
+   ]
+  ],
+  "delay_ic": 797.5,
+  "delay_mahal": 203.0,
+  "delay_iforest": 1375.0
+ }
+]

@@ -1,0 +1,56 @@
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+device cuda; run vae2_loao-replay_s20261117; windows loaded in 1 s
+  train: benign 8000  step 6136  ramp 8000  fab_clean 8000  fab_matched 8000  freeze 6086  scale 6100
+  val:   benign 2000  step 2000  ramp 2000  fab_clean 2000  fab_matched 2000  freeze 2000  scale 2000
+  step   2000/20000  -ELBO    -470.24  nll    -491.44  KL   21.20  (0.2 min)
+  step   4000/20000  -ELBO    -723.40  nll    -747.01  KL   23.61  (0.4 min)
+  step   6000/20000  -ELBO    -898.01  nll    -926.62  KL   28.61  (0.6 min)
+  step   8000/20000  -ELBO   -1030.58  nll   -1064.26  KL   33.68  (0.9 min)
+  step  10000/20000  -ELBO   -1076.10  nll   -1119.16  KL   43.06  (1.1 min)
+  step  12000/20000  -ELBO   -1113.04  nll   -1159.12  KL   46.08  (1.3 min)
+  step  14000/20000  -ELBO   -1081.76  nll   -1134.64  KL   52.88  (1.5 min)
+  step  16000/20000  -ELBO   -1129.63  nll   -1177.70  KL   48.06  (1.8 min)
+  step  18000/20000  -ELBO   -1171.47  nll   -1214.09  KL   42.62  (2.0 min)
+  step  20000/20000  -ELBO   -1160.38  nll   -1211.89  KL   51.50  (2.3 min)
+
+learned noise scale per channel (register units): h1_mm 2.287  h2_mm 2.092  q_in_clpm 1.438  q12_clpm 1.038  q_out_clpm 0.708  pump 0.29
+latent kNN recall of the class (validation windows): benign 0.442  step 0.886  ramp 0.727  fab_clean 0.996  fab_matched 0.395  freeze 0.983  scale 0.939
+
+reconstruction fingerprint (real validation windows / their VAE reconstructions)
+  class               res1_sigma_mm_s         res1_acf2   res2_sigma_mm_s  a1_window_mean_a  h1_within_std_mm         pump_duty  x_violation_rate
+  benign       real            1.0767           -0.4902            1.0770            0.1652           23.7194            0.4878            0.0000
+               synt            0.2994           -0.3306            0.2091            0.2682           23.6141            0.4879            0.1545
+  step         real            1.0773           -0.4925            1.0780           19.9957           23.7174            0.5021            0.0000
+               synt            0.3268           -0.3266            0.2864           19.2961           23.5232            0.5022            0.1850
+  ramp         real            1.2626           -0.2071            1.0816          123.4404           18.5292            0.6129            0.0000
+               synt            0.7959            0.0729            0.3448          121.8833           18.0950            0.6130            0.2758
+  fab_clean    real            0.1852           -0.3636            0.1750            0.0754           23.9443            0.4828            0.0000
+               synt            0.3016           -0.3217            0.2104            0.2896           23.6863            0.4829            0.1490
+  fab_matched  real            1.0839           -0.4900            1.0816            0.1658           23.7620            0.4835            0.0000
+               synt            0.2975           -0.3287            0.2089            0.2736           23.6474            0.4835            0.1554
+  freeze       real            0.6078            0.9935            1.0715          290.6964            0.0000            0.1064            0.0000
+               synt            0.7023           -0.1529            0.2460          289.7753            0.7127            0.1064            0.0612
+  scale        real            1.0177            0.2426            1.0801          182.6575           16.3768            0.6259            0.0000
+               synt            0.8131            0.5902            0.3684          182.7794           16.8526            0.6261            0.3235
+
+interpolated windows: 12000 over 15 family pairs (lambda 0.25-0.75)
+  pair                           n  a1_window_mean_abs     res1_sigma_mm_s           pump_duty    x_violation_rate   (family A / interpolated / family B)
+  step x ramp                  800 19.99/ 73.69/120.64  1.08/  1.09/  1.25  0.50/  0.53/  0.61  0.00/  0.45/  0.00
+  step x fab_clean             800 19.99/  7.24/  0.07  1.08/  0.83/  0.19  0.50/  0.49/  0.48  0.00/  0.37/  0.00
+  step x fab_matched           800 19.99/  7.13/  0.17  1.08/  0.82/  1.08  0.50/  0.48/  0.49  0.00/  0.37/  0.00
+  step x freeze                800 19.99/119.97/287.78  1.08/  1.20/  0.61  0.50/  0.39/  0.11  0.00/  0.72/  0.00
+  step x scale                 800 19.99/118.74/182.94  1.08/  0.97/  1.02  0.50/  0.55/  0.63  0.00/  0.54/  0.00
+  ramp x fab_clean             800120.64/ 53.27/  0.07  1.25/  1.06/  0.19  0.61/  0.51/  0.48  0.00/  0.42/  0.00
+  ramp x fab_matched           800120.64/ 57.77/  0.17  1.25/  1.08/  1.08  0.61/  0.53/  0.49  0.00/  0.43/  0.00
+  ramp x freeze                800120.64/131.68/287.78  1.25/  1.39/  0.61  0.61/  0.50/  0.11  0.00/  0.70/  0.00
+  ramp x scale                 800120.64/159.37/182.94  1.25/  1.11/  1.02  0.61/  0.59/  0.63  0.00/  0.56/  0.00
+  fab_clean x fab_matched      800  0.07/ 10.17/  0.17  0.19/  0.87/  1.08  0.48/  0.48/  0.49  0.00/  0.43/  0.00
+  fab_clean x freeze           800  0.07/174.21/287.78  0.19/  1.23/  0.61  0.48/  0.30/  0.11  0.00/  0.79/  0.00
+  fab_clean x scale            800  0.07/ 92.63/182.94  0.19/  0.94/  1.02  0.48/  0.54/  0.63  0.00/  0.48/  0.00
+  fab_matched x freeze         800  0.17/175.66/287.78  1.08/  1.24/  0.61  0.49/  0.30/  0.11  0.00/  0.80/  0.00
+  fab_matched x scale          800  0.17/ 94.58/182.94  1.08/  0.96/  1.02  0.49/  0.52/  0.63  0.00/  0.48/  0.00
+  freeze x scale               800287.78/ 98.74/182.94  0.61/  1.34/  1.02  0.11/  0.57/  0.63  0.00/  0.60/  0.00
+
+MLflow run a48be6879e64443ca4aba9d0e459ac11 (phase3-generative); artifact_uri mlflow-artifacts:/3/a48be6879e64443ca4aba9d0e459ac11/artifacts
+wrote models/phase3/vae/vae2_loao-replay_s20261117/vae.pt, interpolated.npz (12000 windows), fingerprint.json; training 2.3 min

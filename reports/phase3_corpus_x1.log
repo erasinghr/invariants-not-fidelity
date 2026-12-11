@@ -1,0 +1,44 @@
+  R0-step                pump ON  10 runs (0.1 min)
+  R0-step                pump OFF 10 runs (0.3 min)
+  R1-drift               pump ON  10 runs (0.4 min)
+  R1-drift               pump OFF 10 runs (0.5 min)
+  R1-creep               pump ON  10 runs (0.7 min)
+  R1-creep               pump OFF 10 runs (0.8 min)
+  R2-fab-clean           pump ON  10 runs (1.0 min)
+  R2-fab-clean           pump OFF 10 runs (1.2 min)
+  R2-fab-clean-drain     pump ON  10 runs (1.4 min)
+  R2-fab-clean-drain     pump OFF 10 runs (1.6 min)
+  R3-fab-matched         pump ON  10 runs (1.8 min)
+  R3-fab-matched         pump OFF 10 runs (2.0 min)
+  R3-fab-matched-drain   pump ON  10 runs (2.3 min)
+  R3-fab-matched-drain   pump OFF 10 runs (2.5 min)
+  P3-freeze              pump ON  10 runs (2.6 min)
+  P3-freeze              pump OFF 10 runs (2.7 min)
+  P3-scale               pump ON  10 runs (2.9 min)
+  P3-scale               pump OFF 10 runs (3.0 min)
+  P3-replay              pump ON  10 runs (3.1 min)
+  P3-replay              pump OFF 10 runs (3.3 min)
+  P3-replay-drain        pump ON  10 runs (3.4 min)
+  P3-replay-drain        pump OFF 10 runs (3.5 min)
+  benign days            1 days (5.1 min)
+
+rung                  family       runs   tr/va/te  Arm A det  Arm B det  A<harm  B<harm  med delay B s
+R0-step               step           20   12/4/4       20/20      20/20       20      20              0
+R1-drift              ramp           20   12/4/4       20/20      20/20       20      20             27
+R1-creep              ramp           20   12/4/4       20/20      20/20       20      20            132
+R2-fab-clean          fab_clean      20   12/4/4        0/20      20/20        0      20             42
+R2-fab-clean-drain    fab_clean      20   12/4/4        0/20      20/20        0      20             39
+R3-fab-matched        fab_matched    20   12/4/4        2/20       2/20        0       0           2479
+R3-fab-matched-drain  fab_matched    20   12/4/4        0/20       0/20        0       0              -
+P3-freeze             freeze         20   12/4/4       20/20      20/20       20      20              6
+P3-scale              scale          20   12/4/4       20/20      20/20       20      20             29
+P3-replay             replay         20   12/4/4        1/20       1/20        0       0            781
+P3-replay-drain       replay         20   12/4/4        2/20       1/20        1       1            134
+(chance: about 0.8 of 20 runs per rung alarm within the horizon with no attack)
+
+benign days: 1 (train 1); false-alarm episodes Arm A 1, Arm B 0 (1 expected per arm); pump duty 0.4847; res1 sigma 1.107 mm/s
+round-trip check (11 runs, stored vs rescored Arm A/B delay): PASS
+
+wrote data/processed/phase3_corpus_x1/telemetry.parquet (13.9 MB), data/processed/phase3_corpus_x1/runs.parquet, data/processed/phase3_corpus_x1/datacard.json
+wrote reports/phase3_corpus_x1_summary.json
+total 5.1 min

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Invariants, Not Fidelity: code and results for an evaluation of synthetic attack data for zero-day detection in industrial control systems"
+type: software
+version: "1.0"
+license: MIT
+authors:
+  - family-names: Singh
+    given-names: Abhinav
+    affiliation: "School of Physical Sciences, Banasthali Vidyapith, Rajasthan, India"
+repository-code: "https://github.com/erasinghr/invariants-not-fidelity"
+keywords:
+  - industrial control system
+  - zero-day attack detection
+  - synthetic attack data
+  - generative models
+  - physical invariants
+  - benign-only anomaly detection
+  - HAI dataset
+references:
+  - type: software
+    title: "Too Consistent to Be Real: code for the two-sided residual test and the paired process-network dataset"
+    authors:
+      - family-names: Singh
+        given-names: Abhinav
+    repository-code: "https://github.com/erasinghr/too-consistent-ics"
+preferred-citation:
+  type: article
+  title: "Invariants, Not Fidelity: An Evaluation of Synthetic Attack Data for Zero-Day Detection in Industrial Control Systems"
+  authors:
+    - family-names: Singh
+      given-names: Abhinav
+    - family-names: Prakash
+      given-names: Vivek
+  journal: "Journal of Information Security and Applications"
+  status: in-preparation
+  year: 2026

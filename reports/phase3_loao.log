@@ -1,0 +1,162 @@
+3.6 LOAO  folds ['step', 'ramp', 'fab_clean', 'fab_matched', 'freeze', 'scale', 'replay']  arms ['none', 'reproduced', 'interpolated', 'both', 'naive', 'extra_real', 'oracle']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+reproduced arm from the 3.4 gate: benign tabddpm-skip, step tabddpm-skip, ramp tabddpm-skip, fab_clean tabddpm-skip, fab_matched tabddpm-skip, freeze tabddpm-skip, scale tabddpm-skip, replay tabddpm-skip
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+null: 863500 windows over 100 days
+evaluation runs (val + test): step 32  ramp 64  fab_clean 64  fab_matched 64  freeze 32  scale 32  replay 64
+false-alarm checks: 4 test benign days, released day 23.97 h (0.0 min)
+Phase 2 physics arms on the same runs (no training): step A 1.00/B 1.00  ramp A 1.00/B 1.00  fab_clean A 0.00/B 1.00  fab_matched A 0.00/B 0.00  freeze A 1.00/B 1.00  scale A 1.00/B 1.00  replay A 0.02/B 0.02
+
+fold: step withheld (32 evaluation runs)
+    none          before harm 1.000  detected 1.000  median delay 8.0 s  FA test days 3.0  FA real day [2, 2, 2, 2, 2]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 6.0  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 6.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 2.8  FA real day [1, 2, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 4.6  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    extra_real    before harm 1.000  detected 1.000  median delay 8.0 s  FA test days 2.8  FA real day [1, 0, 0, 0, 2]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 9.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6136)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold step done (2.3 min)
+
+fold: ramp withheld (64 evaluation runs)
+    none          before harm 1.000  detected 1.000  median delay 73.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 114.0 s  FA test days 7.0  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 108.5 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 1.000  detected 1.000  median delay 67.5 s  FA test days 5.6  FA real day [2, 1, 3, 3, 3]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 58.5 s  FA test days 4.2  FA real day [0, 2, 1, 4, 1]  (n_aug 12000)
+    extra_real    before harm 1.000  detected 1.000  median delay 74.5 s  FA test days 4.4  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 77.5 s  FA test days 5.0  FA real day [0, 0, 0, 0, 0]  (n_aug 8000)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold ramp done (4.5 min)
+
+fold: fab_clean withheld (64 evaluation runs)
+    none          before harm 1.000  detected 1.000  median delay 41.0 s  FA test days 2.0  FA real day [2, 2, 2, 2, 2]  (n_aug 0)
+    reproduced    before harm 0.938  detected 1.000  median delay 72.0 s  FA test days 9.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 56.5 s  FA test days 9.0  FA real day [0, 0, 0, 0, 0]  (n_aug 12000)
+    both          before harm 0.938  detected 1.000  median delay 59.0 s  FA test days 3.0  FA real day [0, 1, 0, 1, 0]  (n_aug 12000)
+    naive         before harm 0.531  detected 0.775  median delay 100.0 s  FA test days 4.2  FA real day [2, 0, 2, 2, 2]  (n_aug 12000)
+    extra_real    before harm 1.000  detected 1.000  median delay 43.0 s  FA test days 3.4  FA real day [2, 0, 1, 0, 1]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 41.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 8000)
+      reproduced-none            -0.062  95 % CI [-0.125, -0.016]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  -0.062  95 % CI [-0.091, -0.041]
+      naive-none                 -0.469  95 % CI [-0.522, -0.416]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.406  95 % CI [+0.338, +0.469]
+      interpolated-naive         +0.469  95 % CI [+0.416, +0.522]
+      both-naive                 +0.406  95 % CI [+0.353, +0.459]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold fab_clean done (6.7 min)
+
+fold: fab_matched withheld (64 evaluation runs)
+    none          before harm 0.000  detected 0.094  median delay 2348.5 s  FA test days 4.0  FA real day [0, 0, 0, 0, 0]  (n_aug 0)
+    reproduced    before harm 0.000  detected 0.047  median delay 1045.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    interpolated  before harm 0.000  detected 0.031  median delay 2315.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 0.000  detected 0.044  median delay 3324.0 s  FA test days 3.6  FA real day [1, 2, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 0.000  detected 0.022  median delay 2850.0 s  FA test days 3.4  FA real day [0, 1, 0, 0, 0]  (n_aug 12000)
+    extra_real    before harm 0.000  detected 0.044  median delay 2102.0 s  FA test days 3.8  FA real day [1, 1, 0, 1, 0]  (n_aug 12000)
+    oracle        before harm 0.000  detected 0.078  median delay 2429.0 s  FA test days 4.0  FA real day [2, 2, 2, 2, 2]  (n_aug 8000)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold fab_matched done (9.1 min)
+
+fold: freeze withheld (32 evaluation runs)
+    none          before harm 1.000  detected 1.000  median delay 13.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 22.0 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 10.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 1.000  detected 1.000  median delay 12.0 s  FA test days 2.6  FA real day [1, 0, 0, 0, 0]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 17.0 s  FA test days 5.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    extra_real    before harm 1.000  detected 1.000  median delay 15.0 s  FA test days 2.0  FA real day [1, 3, 2, 1, 2]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 14.5 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6086)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold freeze done (11.2 min)
+
+fold: scale withheld (32 evaluation runs)
+    none          before harm 1.000  detected 1.000  median delay 34.0 s  FA test days 4.0  FA real day [0, 0, 0, 0, 0]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 34.5 s  FA test days 7.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 26.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 1.000  detected 1.000  median delay 26.0 s  FA test days 2.4  FA real day [0, 1, 2, 3, 2]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 33.0 s  FA test days 6.0  FA real day [0, 1, 1, 1, 1]  (n_aug 12000)
+    extra_real    before harm 1.000  detected 1.000  median delay 26.0 s  FA test days 6.8  FA real day [1, 1, 0, 1, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 35.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6100)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold scale done (13.2 min)
+
+fold: replay withheld (64 evaluation runs)
+    none          before harm 0.000  detected 0.016  median delay 2102.0 s  FA test days 1.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 0.000  detected 0.031  median delay 1850.0 s  FA test days 1.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    interpolated  before harm 0.000  detected 0.031  median delay 2401.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    both          before harm 0.000  detected 0.050  median delay 2102.0 s  FA test days 1.8  FA real day [2, 1, 1, 3, 1]  (n_aug 12000)
+    naive         before harm 0.000  detected 0.050  median delay 2054.0 s  FA test days 5.6  FA real day [0, 2, 1, 1, 1]  (n_aug 12000)
+    extra_real    before harm 0.000  detected 0.047  median delay 2102.0 s  FA test days 1.4  FA real day [1, 2, 2, 3, 2]  (n_aug 12000)
+    oracle        before harm 0.000  detected 0.078  median delay 3193.0 s  FA test days 5.0  FA real day [2, 2, 2, 2, 2]  (n_aug 8000)
+      reproduced-none            +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none          +0.000  95 % CI [+0.000, +0.000]
+      both-none                  +0.000  95 % CI [+0.000, +0.000]
+      naive-none                 +0.000  95 % CI [+0.000, +0.000]
+      extra_real-none            +0.000  95 % CI [+0.000, +0.000]
+      oracle-none                +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      both-naive                 +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  both no
+  fold replay done (15.4 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+RQ1 part 2 (pre-registered rule): NEGATIVE: no synthetic arm gains on any detectable family under the pre-registered rule
+  headroom step         none arm before harm 1.000  (no headroom)
+  headroom ramp         none arm before harm 1.000  (no headroom)
+  headroom fab_clean    none arm before harm 1.000  (no headroom)
+  headroom fab_matched  none arm before harm 0.000
+  headroom freeze       none arm before harm 1.000  (no headroom)
+  headroom scale        none arm before harm 1.000  (no headroom)
+  headroom replay       none arm before harm 0.000
+  negative control fab_matched: chance 0.044; leakage flag: none
+
+wrote reports/phase3_loao.json  (total 15.4 min)
+MLflow run 54d77c9bab0847b8ad56b519c27a4404 (phase3-generative); artifact_uri mlflow-artifacts:/3/54d77c9bab0847b8ad56b519c27a4404/artifacts

@@ -1,0 +1,61 @@
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+device cuda; run tabddpm-skip_full_s20261117; windows loaded and normalised in 5 s
+  train: benign 8000  step 6136  ramp 8000  fab_clean 8000  fab_matched 8000  freeze 6086  scale 6100  replay 8000
+  val:   benign 2000  step 2000  ramp 2000  fab_clean 2000  fab_matched 2000  freeze 2000  scale 2000  replay 2000
+  denoiser: mlp-skip [1024, 1024, 1024, 1024], dim_t 512, d_in 360, 4.76 M parameters; 1000 diffusion steps (cosine)
+  step   1000/30000  noise-prediction loss 0.3861  (0.3 min)
+  step   2000/30000  noise-prediction loss 0.3730  (0.6 min)
+  step   3000/30000  noise-prediction loss 0.3562  (0.9 min)
+  step   4000/30000  noise-prediction loss 0.3345  (1.2 min)
+  step   5000/30000  noise-prediction loss 0.3177  (1.5 min)
+  step   6000/30000  noise-prediction loss 0.3064  (1.8 min)
+  step   7000/30000  noise-prediction loss 0.2967  (2.1 min)
+  step   8000/30000  noise-prediction loss 0.2904  (2.4 min)
+  step   9000/30000  noise-prediction loss 0.2835  (2.8 min)
+  step  10000/30000  noise-prediction loss 0.2799  (3.1 min)
+    eval at 10000: benign res1 sd 23.861  X 0.000  out-of-range 0.0977
+  step  11000/30000  noise-prediction loss 0.2744  (3.6 min)
+  step  12000/30000  noise-prediction loss 0.2703  (3.9 min)
+  step  13000/30000  noise-prediction loss 0.2675  (4.3 min)
+  step  14000/30000  noise-prediction loss 0.2652  (4.6 min)
+  step  15000/30000  noise-prediction loss 0.2616  (4.9 min)
+  step  16000/30000  noise-prediction loss 0.2590  (5.2 min)
+  step  17000/30000  noise-prediction loss 0.2568  (5.5 min)
+  step  18000/30000  noise-prediction loss 0.2546  (5.8 min)
+  step  19000/30000  noise-prediction loss 0.2523  (6.1 min)
+  step  20000/30000  noise-prediction loss 0.2514  (6.4 min)
+    eval at 20000: benign res1 sd 23.573  X 0.000  out-of-range 0.0896
+  step  21000/30000  noise-prediction loss 0.2491  (7.0 min)
+  step  22000/30000  noise-prediction loss 0.2477  (7.3 min)
+  step  23000/30000  noise-prediction loss 0.2464  (7.6 min)
+  step  24000/30000  noise-prediction loss 0.2453  (7.9 min)
+  step  25000/30000  noise-prediction loss 0.2442  (8.2 min)
+  step  26000/30000  noise-prediction loss 0.2434  (8.5 min)
+  step  27000/30000  noise-prediction loss 0.2419  (8.8 min)
+  step  28000/30000  noise-prediction loss 0.2416  (9.1 min)
+  step  29000/30000  noise-prediction loss 0.2405  (9.4 min)
+  step  30000/30000  noise-prediction loss 0.2402  (9.7 min)
+
+physics fingerprint at the end (2000 synthetic vs up to 2000 real validation windows per class)
+  class               res1_sigma_mm_s         res1_acf2   res2_sigma_mm_s  a1_window_mean_a  h1_within_std_mm         pump_duty  x_violation_rate
+  benign       real            1.0780           -0.4915            1.0795            0.1628           23.6748            0.4847            0.0000
+               synt           25.3100           -0.4580           88.6034           14.0650           45.5439            0.4801            0.0000
+  step         real            1.0773           -0.4925            1.0780           19.9957           23.7174            0.5021            0.0000
+               synt           25.2297           -0.4593           73.7223           38.3289           45.1580            0.5031            0.0000
+  ramp         real            1.2626           -0.2071            1.0816          123.4404           18.5292            0.6129            0.0000
+               synt           31.0019           -0.4180           72.0153          124.0548           45.0944            0.6252            0.0000
+  fab_clean    real            0.1852           -0.3636            0.1750            0.0754           23.9443            0.4828            0.0000
+               synt           26.0831           -0.4536           88.7902           15.1933           47.2370            0.4895            0.0000
+  fab_matched  real            1.0839           -0.4900            1.0816            0.1658           23.7620            0.4835            0.0000
+               synt           25.5201           -0.4638           88.9502           13.7720           45.5366            0.4844            0.0000
+  freeze       real            0.6078            0.9935            1.0715          290.6964            0.0000            0.1064            0.0000
+               synt           45.2613           -0.4808           94.7383          271.4928           49.0318            0.0866            0.0000
+  scale        real            1.0177            0.2426            1.0801          182.6575           16.3768            0.6259            0.0000
+               synt           26.6241           -0.4694           69.5467          173.1080           41.5928            0.6236            0.0000
+  replay       real            1.0842           -0.4922            1.0813            0.1667           23.7779            0.4878            0.0000
+               synt           25.8275           -0.4595           88.7475           13.8820           45.9790            0.4864            0.0000
+  generated values outside the training range (normalised, +/-0.5): 0.0878  <- sampling diverged
+
+MLflow run 75e461c060f647b0abff86f7cd9abead (phase3-generative); artifact_uri mlflow-artifacts:/3/75e461c060f647b0abff86f7cd9abead/artifacts
+wrote models/phase3/tabddpm/tabddpm-skip_full_s20261117/generator.pt, normalizer.pkl, synthetic.npz (16000 windows), fingerprint.json; training 9.7 min, sampling 0.7 min

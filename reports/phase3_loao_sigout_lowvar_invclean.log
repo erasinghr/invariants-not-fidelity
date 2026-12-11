@@ -1,0 +1,52 @@
+3.6 LOAO  folds ['fab_clean', 'freeze']  arms ['none', 'naive', 'oracle', 'invariant', 'invariant_clean']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+DIAGNOSTIC (post hoc): withheld together ['fab_clean', 'freeze']
+reproduced arm from the 3.4 gate: benign tabddpm-skip, step tabddpm-skip, ramp tabddpm-skip, fab_clean tabddpm-skip, fab_matched tabddpm-skip, freeze tabddpm-skip, scale tabddpm-skip, replay tabddpm-skip
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+null: 863500 windows over 100 days
+evaluation runs (val + test): step 32  ramp 64  fab_clean 64  fab_matched 64  freeze 32  scale 32  replay 64
+false-alarm checks: 4 test benign days, released day 23.97 h (0.0 min)
+Phase 2 physics arms on the same runs (no training): step A 1.00/B 1.00  ramp A 1.00/B 1.00  fab_clean A 0.00/B 1.00  fab_matched A 0.00/B 0.00  freeze A 1.00/B 1.00  scale A 1.00/B 1.00  replay A 0.02/B 0.02
+
+fold: fab_clean withheld (64 evaluation runs)
+  known families: step, ramp, fab_matched, scale, replay
+    none          before harm 0.062  detected 0.062  median delay 41.0 s  FA test days 7.0  FA real day [3, 3, 3, 3, 3]  (n_aug 0)
+    naive         before harm 0.028  detected 0.028  median delay 43.0 s  FA test days 4.6  FA real day [1, 0, 0, 0, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 41.0 s  FA test days 1.0  FA real day [1, 1, 1, 1, 1]  (n_aug 8000)
+    invariant     before harm 1.000  detected 1.000  median delay 43.5 s  FA test days 4.4  FA real day [2, 2, 5, 1, 2]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 43.0 s  FA test days 4.6  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+      naive-none                 -0.034  95 % CI [-0.087, +0.006]
+      oracle-none                +0.938  95 % CI [+0.875, +0.984]
+      invariant-none             +0.938  95 % CI [+0.875, +0.984]
+      invariant_clean-none       +0.938  95 % CI [+0.875, +0.984]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.972  95 % CI [+0.931, +0.997]
+      invariant_clean-naive      +0.972  95 % CI [+0.931, +0.997]
+      gain (pre-registered rule): invariant YES  invariant_clean YES
+  fold fab_clean done (1.4 min)
+
+fold: freeze withheld (32 evaluation runs)
+  known families: step, ramp, fab_matched, scale, replay
+    none          before harm 0.656  detected 0.688  median delay 16.0 s  FA test days 7.0  FA real day [3, 3, 3, 3, 3]  (n_aug 0)
+    naive         before harm 1.000  detected 1.000  median delay 8.0 s  FA test days 4.2  FA real day [3, 0, 0, 1, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 17.0 s  FA test days 1.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6086)
+    invariant     before harm 1.000  detected 1.000  median delay 12.0 s  FA test days 4.6  FA real day [2, 1, 2, 2, 1]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 11.0 s  FA test days 4.6  FA real day [1, 2, 1, 2, 2]  (n_aug 12000)
+      naive-none                 +0.344  95 % CI [+0.188, +0.500]
+      oracle-none                +0.344  95 % CI [+0.188, +0.500]
+      invariant-none             +0.344  95 % CI [+0.188, +0.500]
+      invariant_clean-none       +0.344  95 % CI [+0.188, +0.500]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive      +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): invariant no  invariant_clean no
+  fold freeze done (2.8 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+invariant_clean check, closeout (3.6 gain rule; post hoc, labelled): POSITIVE: gain on fab_clean (invariant/invariant_clean)
+  invariant_clean arm (the arm this run tests): GAIN on fab_clean
+  headroom fab_clean    none arm before harm 0.062
+  headroom freeze       none arm before harm 0.656
+
+wrote reports/phase3_loao_sigout_lowvar_invclean.json  (total 2.8 min)
+MLflow run 8d720e637c8f4530b64ddb117eff6600 (phase3-generative); artifact_uri mlflow-artifacts:/3/8d720e637c8f4530b64ddb117eff6600/artifacts

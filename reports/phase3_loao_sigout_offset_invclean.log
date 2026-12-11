@@ -1,0 +1,88 @@
+3.6 LOAO  folds ['step', 'ramp', 'scale', 'freeze']  arms ['none', 'naive', 'oracle', 'invariant', 'invariant_clean']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+DIAGNOSTIC (post hoc): withheld together ['step', 'ramp', 'scale', 'freeze']
+reproduced arm from the 3.4 gate: benign tabddpm-skip, step tabddpm-skip, ramp tabddpm-skip, fab_clean tabddpm-skip, fab_matched tabddpm-skip, freeze tabddpm-skip, scale tabddpm-skip, replay tabddpm-skip
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+null: 863500 windows over 100 days
+evaluation runs (val + test): step 32  ramp 64  fab_clean 64  fab_matched 64  freeze 32  scale 32  replay 64
+false-alarm checks: 4 test benign days, released day 23.97 h (0.0 min)
+Phase 2 physics arms on the same runs (no training): step A 1.00/B 1.00  ramp A 1.00/B 1.00  fab_clean A 0.00/B 1.00  fab_matched A 0.00/B 0.00  freeze A 1.00/B 1.00  scale A 1.00/B 1.00  replay A 0.02/B 0.02
+
+fold: step withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.094  detected 0.094  median delay 1769.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive         before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 2.8  FA real day [3, 4, 4, 5, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 61.5 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6136)
+    invariant     before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 5.0  FA real day [1, 1, 0, 0, 0]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 8.0 s  FA test days 4.8  FA real day [0, 2, 1, 0, 0]  (n_aug 12000)
+      naive-none                 +0.906  95 % CI [+0.812, +1.000]
+      oracle-none                +0.906  95 % CI [+0.812, +1.000]
+      invariant-none             +0.906  95 % CI [+0.812, +1.000]
+      invariant_clean-none       +0.906  95 % CI [+0.812, +1.000]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive      +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): invariant no  invariant_clean no
+  fold step done (1.3 min)
+
+fold: ramp withheld (64 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.016  median delay 2815.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive         before harm 0.691  detected 0.691  median delay 45.0 s  FA test days 3.2  FA real day [0, 0, 5, 5, 4]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 78.5 s  FA test days 1.0  FA real day [0, 0, 0, 0, 0]  (n_aug 8000)
+    invariant     before harm 1.000  detected 1.000  median delay 77.0 s  FA test days 5.6  FA real day [2, 0, 2, 0, 2]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 75.0 s  FA test days 3.4  FA real day [0, 3, 0, 1, 1]  (n_aug 12000)
+      naive-none                 +0.691  95 % CI [+0.603, +0.778]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-none       +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.309  95 % CI [+0.222, +0.397]
+      invariant_clean-naive      +0.309  95 % CI [+0.222, +0.397]
+      gain (pre-registered rule): invariant YES  invariant_clean YES
+  fold ramp done (2.6 min)
+
+fold: scale withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.031  median delay 2865.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive         before harm 1.000  detected 1.000  median delay 42.0 s  FA test days 2.4  FA real day [0, 2, 1, 4, 3]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 132.0 s  FA test days 2.0  FA real day [2, 2, 2, 2, 2]  (n_aug 6100)
+    invariant     before harm 1.000  detected 1.000  median delay 26.0 s  FA test days 5.0  FA real day [2, 1, 0, 2, 0]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 30.5 s  FA test days 4.8  FA real day [1, 1, 2, 1, 1]  (n_aug 12000)
+      naive-none                 +1.000  95 % CI [+1.000, +1.000]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-none       +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive      +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): invariant no  invariant_clean no
+  fold scale done (3.9 min)
+
+fold: freeze withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.688  median delay 2295.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive         before harm 1.000  detected 1.000  median delay 9.5 s  FA test days 3.0  FA real day [3, 2, 3, 1, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 15.0 s  FA test days 4.0  FA real day [2, 2, 2, 2, 2]  (n_aug 6086)
+    invariant     before harm 1.000  detected 1.000  median delay 11.5 s  FA test days 6.0  FA real day [0, 1, 0, 1, 3]  (n_aug 12000)
+    invariant_clean before harm 1.000  detected 1.000  median delay 10.0 s  FA test days 4.4  FA real day [1, 0, 0, 1, 0]  (n_aug 12000)
+      naive-none                 +1.000  95 % CI [+1.000, +1.000]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-none       +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-invariant  +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive      +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): invariant no  invariant_clean no
+  fold freeze done (5.2 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+invariant_clean check, closeout (3.6 gain rule; post hoc, labelled): POSITIVE: gain on ramp (invariant/invariant_clean)
+  invariant_clean arm (the arm this run tests): GAIN on ramp
+  headroom step         none arm before harm 0.094
+  headroom ramp         none arm before harm 0.000
+  headroom scale        none arm before harm 0.000
+  headroom freeze       none arm before harm 0.000
+
+wrote reports/phase3_loao_sigout_offset_invclean.json  (total 5.2 min)
+MLflow run 38954f2349814d0ba60ae59a13d1ded0 (phase3-generative); artifact_uri mlflow-artifacts:/3/38954f2349814d0ba60ae59a13d1ded0/artifacts

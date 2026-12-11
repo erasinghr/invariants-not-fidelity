@@ -1,0 +1,680 @@
+{
+  "step": "3.6 leave-one-attack-out - diagnostic, withheld together: fab_clean,freeze",
+  "withhold": [
+    "fab_clean",
+    "freeze"
+  ],
+  "created_utc": "2026-11-23T15:44:22+00:00",
+  "git_head": "6375389",
+  "config_md5": "68f99cc95646dfa43a75a284f6917fd6",
+  "design": {
+    "detector": "HistGradientBoostingClassifier(max_iter=200, lr=0.1, class_weight=balanced, early_stopping=False) on 17 physics features, benign vs attack",
+    "arms": [
+      "none",
+      "naive",
+      "extra_real",
+      "oracle"
+    ],
+    "seeds": [
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127
+    ],
+    "n_aug": 12000,
+    "stride_s": 10,
+    "far_per_day": 1.0,
+    "null": {
+      "days": 100,
+      "seed": 20261123,
+      "stride": 10,
+      "config_md5": "68f99cc95646dfa43a75a284f6917fd6"
+    },
+    "boot": 2000,
+    "gate_dirs": {
+      "benign": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "step": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "ramp": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "fab_clean": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "fab_matched": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "freeze": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "scale": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117",
+      "replay": "models/phase3/tabddpm/tabddpm-skip_loao-{f}_s20261117"
+    },
+    "vae_dir": "models/phase3/vae/vae2_loao-{f}_s20261117",
+    "extra_corpus": "data/processed/phase3_corpus_x1",
+    "primary_metric": "detected before harm",
+    "detectable": [
+      "step",
+      "ramp",
+      "fab_clean",
+      "freeze",
+      "scale"
+    ],
+    "negative_control": "fab_matched"
+  },
+  "physics_arms_same_runs": {
+    "step": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "ramp": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "fab_clean": {
+      "A": {
+        "detected": 0.0,
+        "before_harm": 0.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "fab_matched": {
+      "A": {
+        "detected": 0.0781,
+        "before_harm": 0.0
+      },
+      "B": {
+        "detected": 0.0625,
+        "before_harm": 0.0
+      }
+    },
+    "freeze": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "scale": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "replay": {
+      "A": {
+        "detected": 0.1094,
+        "before_harm": 0.0156
+      },
+      "B": {
+        "detected": 0.0781,
+        "before_harm": 0.0156
+      }
+    }
+  },
+  "folds": {
+    "fab_clean": {
+      "known": [
+        "step",
+        "ramp",
+        "fab_matched",
+        "scale",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "step": 6136,
+        "ramp": 8000,
+        "fab_matched": 8000,
+        "scale": 6100,
+        "replay": 8000
+      },
+      "eval_runs": 64,
+      "eval_rungs": [
+        "R2-fab-clean",
+        "R2-fab-clean-drain"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.0625,
+          "detected_rate": 0.0625,
+          "before_harm_rate_per_seed": [
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625,
+            0.0625
+          ],
+          "median_delay_s": 41.0,
+          "pre_onset_fa_share": 0.0156,
+          "threshold_per_seed": [
+            2.5986,
+            2.5986,
+            2.5986,
+            2.5986,
+            2.5986
+          ],
+          "fa_test_benign_days_per_seed": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "fa_real_day_per_seed": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 3,
+            "ci95": [
+              0.6,
+              8.77
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0059,
+            "share_inflow_pump_violated": 0.0004,
+            "mean_abs_a1_mm": 68.37
+          },
+          "before_harm_rate": 0.0281,
+          "detected_rate": 0.0281,
+          "before_harm_rate_per_seed": [
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0312,
+            0.0156
+          ],
+          "median_delay_s": 43.0,
+          "pre_onset_fa_share": 0.0031,
+          "threshold_per_seed": [
+            2.9272,
+            3.1604,
+            2.8183,
+            2.9454,
+            2.9744
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            8,
+            6,
+            4,
+            3
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "extra_real": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0094,
+            "share_inflow_pump_violated": 0.0005,
+            "mean_abs_a1_mm": 64.55
+          },
+          "before_harm_rate": 0.0563,
+          "detected_rate": 0.1688,
+          "before_harm_rate_per_seed": [
+            0.0312,
+            0.0156,
+            0.0156,
+            0.1875,
+            0.0312
+          ],
+          "median_delay_s": 900.0,
+          "pre_onset_fa_share": 0.0094,
+          "threshold_per_seed": [
+            3.0389,
+            2.8644,
+            2.8958,
+            2.7271,
+            2.8986
+          ],
+          "fa_test_benign_days_per_seed": [
+            1,
+            5,
+            2,
+            4,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "oracle": {
+          "n_aug": 8000,
+          "aug_diagnostics": {
+            "n": 8000,
+            "share_res1_sd_below_0p5": 1.0,
+            "share_inflow_pump_violated": 0.0006,
+            "mean_abs_a1_mm": 0.07
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 41.0,
+          "pre_onset_fa_share": 0.0156,
+          "threshold_per_seed": [
+            3.1032,
+            3.1032,
+            3.1032,
+            3.1032,
+            3.1032
+          ],
+          "fa_test_benign_days_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": -0.0344,
+          "ci95": [
+            -0.0875,
+            0.0063
+          ]
+        },
+        "naive-none_detected": {
+          "diff": -0.0344,
+          "ci95": [
+            -0.0875,
+            0.0063
+          ]
+        },
+        "extra_real-none": {
+          "diff": -0.0063,
+          "ci95": [
+            -0.0563,
+            0.0344
+          ]
+        },
+        "extra_real-none_detected": {
+          "diff": 0.1062,
+          "ci95": [
+            0.053,
+            0.15
+          ]
+        },
+        "oracle-none": {
+          "diff": 0.9375,
+          "ci95": [
+            0.875,
+            0.9844
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.9375,
+          "ci95": [
+            0.875,
+            0.9844
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.0625,
+        "no_headroom": false
+      },
+      "gain": {}
+    },
+    "freeze": {
+      "known": [
+        "step",
+        "ramp",
+        "fab_matched",
+        "scale",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "step": 6136,
+        "ramp": 8000,
+        "fab_matched": 8000,
+        "scale": 6100,
+        "replay": 8000
+      },
+      "eval_runs": 32,
+      "eval_rungs": [
+        "P3-freeze"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.6562,
+          "detected_rate": 0.6875,
+          "before_harm_rate_per_seed": [
+            0.6562,
+            0.6562,
+            0.6562,
+            0.6562,
+            0.6562
+          ],
+          "median_delay_s": 16.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            2.5986,
+            2.5986,
+            2.5986,
+            2.5986,
+            2.5986
+          ],
+          "fa_test_benign_days_per_seed": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "fa_real_day_per_seed": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 3,
+            "ci95": [
+              0.6,
+              8.77
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0076,
+            "share_inflow_pump_violated": 0.0008,
+            "mean_abs_a1_mm": 68.39
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 8.0,
+          "pre_onset_fa_share": 0.0063,
+          "threshold_per_seed": [
+            2.8217,
+            3.1096,
+            3.0809,
+            2.9578,
+            3.1821
+          ],
+          "fa_test_benign_days_per_seed": [
+            6,
+            3,
+            4,
+            2,
+            6
+          ],
+          "fa_real_day_per_seed": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "extra_real": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0094,
+            "share_inflow_pump_violated": 0.0005,
+            "mean_abs_a1_mm": 64.55
+          },
+          "before_harm_rate": 0.65,
+          "detected_rate": 0.7625,
+          "before_harm_rate_per_seed": [
+            0.6562,
+            0.625,
+            0.6875,
+            0.625,
+            0.6562
+          ],
+          "median_delay_s": 15.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            3.0389,
+            2.8644,
+            2.8958,
+            2.7271,
+            2.8986
+          ],
+          "fa_test_benign_days_per_seed": [
+            1,
+            5,
+            2,
+            4,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "oracle": {
+          "n_aug": 6086,
+          "aug_diagnostics": {
+            "n": 6086,
+            "share_res1_sd_below_0p5": 0.9929,
+            "share_inflow_pump_violated": 0.0,
+            "mean_abs_a1_mm": 287.78
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 17.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            2.8232,
+            2.8232,
+            2.8232,
+            2.8232,
+            2.8232
+          ],
+          "fa_test_benign_days_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": 0.3438,
+          "ci95": [
+            0.1875,
+            0.5
+          ]
+        },
+        "naive-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        },
+        "extra_real-none": {
+          "diff": -0.0062,
+          "ci95": [
+            -0.125,
+            0.1063
+          ]
+        },
+        "extra_real-none_detected": {
+          "diff": 0.075,
+          "ci95": [
+            -0.025,
+            0.1813
+          ]
+        },
+        "oracle-none": {
+          "diff": 0.3438,
+          "ci95": [
+            0.1875,
+            0.5
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.6562,
+        "no_headroom": false
+      },
+      "gain": {}
+    }
+  },
+  "gains": {
+    "fab_clean": [],
+    "freeze": []
+  },
+  "verdict": "n/a - no synthetic arm in this run (diagnostic: read the headroom lines)",
+  "runtime_min": 2.4
+}

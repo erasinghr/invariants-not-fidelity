@@ -1,0 +1,38 @@
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+device cuda; run vae2_sigout-step+ramp+freeze+scale_s20261117; windows loaded in 1 s
+  train: benign 8000  fab_clean 8000  fab_matched 8000  replay 8000
+  val:   benign 2000  fab_clean 2000  fab_matched 2000  replay 2000
+  step   2000/20000  -ELBO    -543.90  nll    -560.67  KL   16.77  (0.2 min)
+  step   4000/20000  -ELBO    -874.40  nll    -891.63  KL   17.23  (0.5 min)
+  step   6000/20000  -ELBO   -1081.83  nll   -1104.12  KL   22.29  (0.7 min)
+  step   8000/20000  -ELBO   -1216.67  nll   -1239.82  KL   23.15  (0.9 min)
+  step  10000/20000  -ELBO   -1289.41  nll   -1315.47  KL   26.06  (1.1 min)
+  step  12000/20000  -ELBO   -1324.66  nll   -1356.15  KL   31.48  (1.3 min)
+  step  14000/20000  -ELBO   -1321.90  nll   -1355.99  KL   34.09  (1.6 min)
+  step  16000/20000  -ELBO   -1330.51  nll   -1364.85  KL   34.33  (1.8 min)
+  step  18000/20000  -ELBO   -1342.01  nll   -1371.87  KL   29.86  (2.1 min)
+  step  20000/20000  -ELBO   -1343.32  nll   -1377.05  KL   33.73  (2.3 min)
+
+learned noise scale per channel (register units): h1_mm 1.596  h2_mm 1.393  q_in_clpm 0.626  q12_clpm 0.507  q_out_clpm 0.321  pump 0.29
+latent kNN recall of the class (validation windows): benign 0.392  fab_clean 1.0  fab_matched 0.29  replay 0.251
+
+reconstruction fingerprint (real validation windows / their VAE reconstructions)
+  class               res1_sigma_mm_s         res1_acf2   res2_sigma_mm_s  a1_window_mean_a  h1_within_std_mm         pump_duty  x_violation_rate
+  benign       real            1.0758           -0.4910            1.0790            0.1671           23.7347            0.4853            0.0000
+               synt            0.2526           -0.3654            0.1800            0.1070           23.7100            0.4853            0.1131
+  fab_clean    real            0.1847           -0.3613            0.1753            0.0768           23.8396            0.4896            0.0000
+               synt            0.2616           -0.3527            0.1781            0.1075           23.8179            0.4897            0.1204
+  fab_matched  real            1.0799           -0.4923            1.0803            0.1616           23.5972            0.4853            0.0000
+               synt            0.2545           -0.3647            0.1799            0.1094           23.5750            0.4854            0.1148
+  replay       real            1.0855           -0.4920            1.0817            0.1624           23.6542            0.4850            0.0000
+               synt            0.2530           -0.3606            0.1802            0.1087           23.6579            0.4849            0.1146
+
+interpolated windows: 12000 over 3 family pairs (lambda 0.25-0.75)
+  pair                           n  a1_window_mean_abs     res1_sigma_mm_s           pump_duty    x_violation_rate   (family A / interpolated / family B)
+  fab_clean x fab_matched     4000  0.07/  0.28/  0.16  0.19/  0.99/  1.08  0.48/  0.48/  0.48  0.00/  0.32/  0.00
+  fab_clean x replay          4000  0.07/  0.29/  0.17  0.19/  1.00/  1.08  0.48/  0.48/  0.49  0.00/  0.32/  0.00
+  fab_matched x replay        4000  0.16/  0.29/  0.17  1.08/  1.02/  1.08  0.48/  0.48/  0.49  0.00/  0.33/  0.00
+
+MLflow run 2cc7cef96f8648ea85f381416d13e79d (phase3-generative); artifact_uri mlflow-artifacts:/3/2cc7cef96f8648ea85f381416d13e79d/artifacts
+wrote models/phase3/vae/vae2_sigout-step+ramp+freeze+scale_s20261117/vae.pt, interpolated.npz (12000 windows), fingerprint.json; training 2.3 min

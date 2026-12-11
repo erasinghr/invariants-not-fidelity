@@ -1,0 +1,112 @@
+3.6 LOAO  folds ['step', 'ramp', 'scale', 'freeze']  arms ['none', 'reproduced', 'interpolated', 'naive', 'oracle', 'invariant', 'invariant_onesided']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+DIAGNOSTIC (post hoc): withheld together ['step', 'ramp', 'scale', 'freeze']
+reproduced arm from the 3.4 gate: benign tabddpm-skip, step tabddpm-skip, ramp tabddpm-skip, fab_clean tabddpm-skip, fab_matched tabddpm-skip, freeze tabddpm-skip, scale tabddpm-skip, replay tabddpm-skip
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+null: 863500 windows over 100 days
+evaluation runs (val + test): step 32  ramp 64  fab_clean 64  fab_matched 64  freeze 32  scale 32  replay 64
+false-alarm checks: 4 test benign days, released day 23.97 h (0.0 min)
+Phase 2 physics arms on the same runs (no training): step A 1.00/B 1.00  ramp A 1.00/B 1.00  fab_clean A 0.00/B 1.00  fab_matched A 0.00/B 0.00  freeze A 1.00/B 1.00  scale A 1.00/B 1.00  replay A 0.02/B 0.02
+
+fold: step withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.094  detected 0.094  median delay 1769.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 0.875  detected 0.875  median delay 601.5 s  FA test days 3.0  FA real day [2, 2, 2, 2, 2]  (n_aug 12000)
+    interpolated  before harm 0.281  detected 0.281  median delay 35.0 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 2.8  FA real day [3, 4, 4, 5, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 61.5 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 6136)
+    invariant     before harm 1.000  detected 1.000  median delay 5.0 s  FA test days 5.0  FA real day [1, 1, 0, 0, 0]  (n_aug 12000)
+    invariant_onesided before harm 1.000  detected 1.000  median delay 8.0 s  FA test days 4.2  FA real day [1, 2, 0, 2, 3]  (n_aug 12000)
+      reproduced-none            +0.781  95 % CI [+0.625, +0.906]
+      interpolated-none          +0.188  95 % CI [+0.031, +0.375]
+      naive-none                 +0.906  95 % CI [+0.812, +1.000]
+      oracle-none                +0.906  95 % CI [+0.812, +1.000]
+      invariant-none             +0.906  95 % CI [+0.812, +1.000]
+      invariant_onesided-none    +0.906  95 % CI [+0.812, +1.000]
+      invariant-invariant_onesided +0.000  95 % CI [+0.000, +0.000]
+      invariant_onesided-naive   +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           -0.125  95 % CI [-0.250, -0.031]
+      interpolated-naive         -0.719  95 % CI [-0.875, -0.562]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  invariant no
+  fold step done (1.8 min)
+
+fold: ramp withheld (64 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.016  median delay 2815.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 0.859  detected 0.906  median delay 860.0 s  FA test days 3.0  FA real day [2, 2, 2, 2, 2]  (n_aug 12000)
+    interpolated  before harm 0.062  detected 0.547  median delay 1672.0 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 0.691  detected 0.691  median delay 45.0 s  FA test days 3.2  FA real day [0, 0, 5, 5, 4]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 78.5 s  FA test days 1.0  FA real day [0, 0, 0, 0, 0]  (n_aug 8000)
+    invariant     before harm 1.000  detected 1.000  median delay 77.0 s  FA test days 5.6  FA real day [2, 0, 2, 0, 2]  (n_aug 12000)
+    invariant_onesided before harm 1.000  detected 1.000  median delay 79.0 s  FA test days 6.0  FA real day [3, 1, 2, 2, 1]  (n_aug 12000)
+      reproduced-none            +0.859  95 % CI [+0.766, +0.938]
+      interpolated-none          +0.062  95 % CI [+0.016, +0.125]
+      naive-none                 +0.691  95 % CI [+0.603, +0.778]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_onesided-none    +1.000  95 % CI [+1.000, +1.000]
+      invariant-invariant_onesided +0.000  95 % CI [+0.000, +0.000]
+      invariant_onesided-naive   +0.309  95 % CI [+0.222, +0.397]
+      reproduced-naive           +0.169  95 % CI [+0.053, +0.275]
+      interpolated-naive         -0.628  95 % CI [-0.738, -0.525]
+      invariant-naive            +0.309  95 % CI [+0.222, +0.397]
+      gain (pre-registered rule): reproduced YES  interpolated no  invariant YES
+  fold ramp done (3.7 min)
+
+fold: scale withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.031  median delay 2865.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 245.5 s  FA test days 3.0  FA real day [2, 2, 2, 2, 2]  (n_aug 12000)
+    interpolated  before harm 0.969  detected 1.000  median delay 505.5 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 42.0 s  FA test days 2.4  FA real day [0, 2, 1, 4, 3]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 132.0 s  FA test days 2.0  FA real day [2, 2, 2, 2, 2]  (n_aug 6100)
+    invariant     before harm 1.000  detected 1.000  median delay 26.0 s  FA test days 5.0  FA real day [2, 1, 0, 2, 0]  (n_aug 12000)
+    invariant_onesided before harm 1.000  detected 1.000  median delay 34.0 s  FA test days 5.0  FA real day [2, 2, 0, 2, 1]  (n_aug 12000)
+      reproduced-none            +1.000  95 % CI [+1.000, +1.000]
+      interpolated-none          +0.969  95 % CI [+0.906, +1.000]
+      naive-none                 +1.000  95 % CI [+1.000, +1.000]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_onesided-none    +1.000  95 % CI [+1.000, +1.000]
+      invariant-invariant_onesided +0.000  95 % CI [+0.000, +0.000]
+      invariant_onesided-naive   +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         -0.031  95 % CI [-0.094, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  invariant no
+  fold scale done (5.4 min)
+
+fold: freeze withheld (32 evaluation runs)
+  known families: fab_clean, fab_matched, replay
+    none          before harm 0.000  detected 0.688  median delay 2295.0 s  FA test days 2.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    reproduced    before harm 1.000  detected 1.000  median delay 17.0 s  FA test days 3.0  FA real day [2, 2, 2, 2, 2]  (n_aug 12000)
+    interpolated  before harm 1.000  detected 1.000  median delay 17.0 s  FA test days 3.0  FA real day [1, 1, 1, 1, 1]  (n_aug 12000)
+    naive         before harm 1.000  detected 1.000  median delay 9.5 s  FA test days 3.0  FA real day [3, 2, 3, 1, 0]  (n_aug 12000)
+    oracle        before harm 1.000  detected 1.000  median delay 15.0 s  FA test days 4.0  FA real day [2, 2, 2, 2, 2]  (n_aug 6086)
+    invariant     before harm 1.000  detected 1.000  median delay 11.5 s  FA test days 6.0  FA real day [0, 1, 0, 1, 3]  (n_aug 12000)
+    invariant_onesided before harm 1.000  detected 1.000  median delay 12.0 s  FA test days 5.0  FA real day [3, 2, 2, 2, 2]  (n_aug 12000)
+      reproduced-none            +1.000  95 % CI [+1.000, +1.000]
+      interpolated-none          +1.000  95 % CI [+1.000, +1.000]
+      naive-none                 +1.000  95 % CI [+1.000, +1.000]
+      oracle-none                +1.000  95 % CI [+1.000, +1.000]
+      invariant-none             +1.000  95 % CI [+1.000, +1.000]
+      invariant_onesided-none    +1.000  95 % CI [+1.000, +1.000]
+      invariant-invariant_onesided +0.000  95 % CI [+0.000, +0.000]
+      invariant_onesided-naive   +0.000  95 % CI [+0.000, +0.000]
+      reproduced-naive           +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive         +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive            +0.000  95 % CI [+0.000, +0.000]
+      gain (pre-registered rule): reproduced no  interpolated no  invariant no
+  fold freeze done (7.3 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+invariant-guided arm, follow-up (3.6 gain rule): POSITIVE: gain on ramp (reproduced/invariant)
+  invariant arm (the arm this run tests): GAIN on ramp
+  headroom step         none arm before harm 0.094
+  headroom ramp         none arm before harm 0.000
+  headroom scale        none arm before harm 0.000
+  headroom freeze       none arm before harm 0.000
+
+wrote reports/phase3_loao_sigout_offset_inv.json  (total 7.3 min)
+MLflow run 5313b54ac8854511bd2048746008d37c (phase3-generative); artifact_uri mlflow-artifacts:/3/5313b54ac8854511bd2048746008d37c/artifacts

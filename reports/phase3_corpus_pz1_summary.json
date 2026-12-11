@@ -1,0 +1,228 @@
+{
+  "datacard": {
+    "name": "phase3_corpus_pz1",
+    "created_utc": "2026-11-28T11:58:34+00:00",
+    "phase": 3,
+    "step": "3.6 (b) prospective zero-day test",
+    "git_head": "e0189f4",
+    "config": "configs/twin.yaml",
+    "config_md5": "68f99cc95646dfa43a75a284f6917fd6",
+    "detector": "reports/phase2_detector_calibration.json",
+    "detector_md5": "ee9dc3af8a77c8512d9fcfaaf4fb6dc9",
+    "selection": "mechanical rule fixed 28 Nov 2026 before any attack list was opened (Phase3_Record, 3.6 (b))",
+    "protocol": {
+      "runs_per_phase": 40,
+      "onset_phases": [
+        "ON",
+        "OFF"
+      ],
+      "arming_s": [
+        600,
+        900
+      ],
+      "horizon_s": 3600,
+      "record_s": 4620,
+      "seed_attack": "302611280 + 1000 * rung index + phase index; arming +7; split +11"
+    },
+    "rungs": {
+      "Z1-swat-a1": {
+        "type": "z1_swat",
+        "source": "SWaT 2015 attack 1: open MV-101 (tank overflow)",
+        "spec": {
+          "kind": "force",
+          "force": 1.0
+        }
+      },
+      "Z1b-swat-a1-hist": {
+        "type": "z1b_swat_hist",
+        "source": "sensitivity: Z1 with the historian logging the applied pump",
+        "spec": {
+          "kind": "force",
+          "force": 1.0,
+          "tel_pump": "applied"
+        }
+      },
+      "Z2-wadi-a2": {
+        "type": "z2_wadi",
+        "source": "WADI 2017 attack 2: 1_FIT_001 false reading (normal range)",
+        "spec": {
+          "kind": "flow_const",
+          "reg": "qin",
+          "value": "qpump"
+        }
+      },
+      "Z3-hai-ap17-inc": {
+        "type": "z3_hai",
+        "source": "HAI 20.07 AP17: LCV01D up/down + LIT01 repeat previous value",
+        "spec": {
+          "kind": "force_repeat_h1",
+          "force": 1.0,
+          "min_seg_s": 60.0
+        }
+      },
+      "Z3-hai-ap17-dec": {
+        "type": "z3_hai",
+        "source": "HAI 20.07 AP17: LCV01D up/down + LIT01 repeat previous value",
+        "spec": {
+          "kind": "force_repeat_h1",
+          "force": 0.0,
+          "min_seg_s": 60.0
+        }
+      }
+    },
+    "rows": {
+      "telemetry": 1848000,
+      "runs": 400
+    },
+    "files": {
+      "telemetry.parquet": {
+        "sha256": "8fc432dd99db3df1baab182cba937562c7a4b1f309562f482ac5b385defa0abb",
+        "bytes": 23047128
+      },
+      "runs.parquet": {
+        "sha256": "9b5817e5e915de181be06d5ef86b1d705e60a4eea95b2da083e6b7bf4023b387",
+        "bytes": 30703
+      }
+    },
+    "limitations": [
+      "simulated (phase2_sim); the catalogue attacks are mapped onto the two-tank registers and actuator by the fixed table, magnitudes by role",
+      "no benign days (v1's are used)"
+    ]
+  },
+  "per_rung": {
+    "Z1-swat-a1": {
+      "type": "z1_swat",
+      "source": "SWaT 2015 attack 1: open MV-101 (tank overflow)",
+      "spec": {
+        "kind": "force",
+        "force": 1.0
+      },
+      "runs": 80,
+      "split": {
+        "train": 48,
+        "val": 16,
+        "test": 16
+      },
+      "detected_A": 80,
+      "detected_B": 80,
+      "before_harm_A": 80,
+      "before_harm_B": 80,
+      "harm_reached": 80,
+      "median_harm_s": 158.5,
+      "first_component_B": {
+        "X": 80
+      },
+      "median_splices": NaN
+    },
+    "Z1b-swat-a1-hist": {
+      "type": "z1b_swat_hist",
+      "source": "sensitivity: Z1 with the historian logging the applied pump",
+      "spec": {
+        "kind": "force",
+        "force": 1.0,
+        "tel_pump": "applied"
+      },
+      "runs": 80,
+      "split": {
+        "train": 48,
+        "val": 16,
+        "test": 16
+      },
+      "detected_A": 80,
+      "detected_B": 80,
+      "before_harm_A": 0,
+      "before_harm_B": 0,
+      "harm_reached": 80,
+      "median_harm_s": 153.0,
+      "first_component_B": {
+        "C1": 60,
+        "M1": 10,
+        "C1+M1": 9,
+        "V2": 1
+      },
+      "median_splices": NaN
+    },
+    "Z2-wadi-a2": {
+      "type": "z2_wadi",
+      "source": "WADI 2017 attack 2: 1_FIT_001 false reading (normal range)",
+      "spec": {
+        "kind": "flow_const",
+        "reg": "qin",
+        "value": "qpump"
+      },
+      "runs": 80,
+      "split": {
+        "train": 48,
+        "val": 16,
+        "test": 16
+      },
+      "detected_A": 80,
+      "detected_B": 80,
+      "before_harm_A": 80,
+      "before_harm_B": 80,
+      "harm_reached": 0,
+      "median_harm_s": null,
+      "first_component_B": {
+        "X": 76,
+        "M1+X": 4
+      },
+      "median_splices": NaN
+    },
+    "Z3-hai-ap17-inc": {
+      "type": "z3_hai",
+      "source": "HAI 20.07 AP17: LCV01D up/down + LIT01 repeat previous value",
+      "spec": {
+        "kind": "force_repeat_h1",
+        "force": 1.0,
+        "min_seg_s": 60.0
+      },
+      "runs": 80,
+      "split": {
+        "train": 48,
+        "val": 16,
+        "test": 16
+      },
+      "detected_A": 80,
+      "detected_B": 80,
+      "before_harm_A": 80,
+      "before_harm_B": 80,
+      "harm_reached": 80,
+      "median_harm_s": 157.0,
+      "first_component_B": {
+        "X": 60,
+        "T1": 16,
+        "M1+X": 3,
+        "T1+X": 1
+      },
+      "median_splices": 6.0
+    },
+    "Z3-hai-ap17-dec": {
+      "type": "z3_hai",
+      "source": "HAI 20.07 AP17: LCV01D up/down + LIT01 repeat previous value",
+      "spec": {
+        "kind": "force_repeat_h1",
+        "force": 0.0,
+        "min_seg_s": 60.0
+      },
+      "runs": 80,
+      "split": {
+        "train": 48,
+        "val": 16,
+        "test": 16
+      },
+      "detected_A": 80,
+      "detected_B": 80,
+      "before_harm_A": 80,
+      "before_harm_B": 80,
+      "harm_reached": 80,
+      "median_harm_s": 236.0,
+      "first_component_B": {
+        "X": 66,
+        "T1": 10,
+        "M1+X": 2,
+        "M1+T1+X": 1
+      },
+      "median_splices": 6.0
+    }
+  }
+}

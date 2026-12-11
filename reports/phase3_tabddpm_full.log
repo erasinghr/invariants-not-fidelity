@@ -1,0 +1,67 @@
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+device cuda; run tabddpm_full_s20261117; windows loaded and normalised in 5 s
+  train: benign 8000  step 6136  ramp 8000  fab_clean 8000  fab_matched 8000  freeze 6086  scale 6100  replay 8000
+  val:   benign 2000  step 2000  ramp 2000  fab_clean 2000  fab_matched 2000  freeze 2000  scale 2000  replay 2000
+  denoiser: mlp [1024, 1024, 1024, 1024], dim_t 512, d_in 360, 4.76 M parameters; 1000 diffusion steps (cosine)
+  step   1000/30000  noise-prediction loss 0.9558  (0.3 min)
+  step   2000/30000  noise-prediction loss 0.6452  (0.6 min)
+  step   3000/30000  noise-prediction loss 0.6043  (0.9 min)
+  step   4000/30000  noise-prediction loss 0.5847  (1.2 min)
+  step   5000/30000  noise-prediction loss 0.5661  (1.5 min)
+  step   6000/30000  noise-prediction loss 0.5554  (1.8 min)
+  step   7000/30000  noise-prediction loss 0.5459  (2.1 min)
+  step   8000/30000  noise-prediction loss 0.5362  (2.4 min)
+  step   9000/30000  noise-prediction loss 0.5303  (2.7 min)
+  step  10000/30000  noise-prediction loss 0.5259  (3.0 min)
+~/cps-factory/scripts/phase3_windows.py:140: RuntimeWarning: Mean of empty slice
+  "res1_window_mean_abs": float(np.nanmean(np.abs(np.nanmean(r1m, axis=1)))),
+    eval at 10000: benign res1 sd 83.798  X 0.029  out-of-range 0.9995
+  step  11000/30000  noise-prediction loss 0.5212  (3.5 min)
+  step  12000/30000  noise-prediction loss 0.5188  (3.8 min)
+  step  13000/30000  noise-prediction loss 0.5167  (4.1 min)
+  step  14000/30000  noise-prediction loss 0.5148  (4.4 min)
+  step  15000/30000  noise-prediction loss 0.5125  (4.7 min)
+  step  16000/30000  noise-prediction loss 0.5111  (5.0 min)
+  step  17000/30000  noise-prediction loss 0.5097  (5.3 min)
+  step  18000/30000  noise-prediction loss 0.5085  (5.6 min)
+  step  19000/30000  noise-prediction loss 0.5073  (5.9 min)
+  step  20000/30000  noise-prediction loss 0.5065  (6.2 min)
+~/cps-factory/scripts/phase3_windows.py:140: RuntimeWarning: Mean of empty slice
+  "res1_window_mean_abs": float(np.nanmean(np.abs(np.nanmean(r1m, axis=1)))),
+    eval at 20000: benign res1 sd 90.158  X 0.027  out-of-range 0.9996
+  step  21000/30000  noise-prediction loss 0.5053  (6.8 min)
+  step  22000/30000  noise-prediction loss 0.5043  (7.1 min)
+  step  23000/30000  noise-prediction loss 0.5036  (7.4 min)
+  step  24000/30000  noise-prediction loss 0.5031  (7.7 min)
+  step  25000/30000  noise-prediction loss 0.5024  (8.0 min)
+  step  26000/30000  noise-prediction loss 0.5021  (8.3 min)
+  step  27000/30000  noise-prediction loss 0.5017  (8.6 min)
+  step  28000/30000  noise-prediction loss 0.5013  (8.9 min)
+  step  29000/30000  noise-prediction loss 0.5008  (9.2 min)
+  step  30000/30000  noise-prediction loss 0.5006  (9.5 min)
+~/cps-factory/scripts/phase3_windows.py:140: RuntimeWarning: Mean of empty slice
+  "res1_window_mean_abs": float(np.nanmean(np.abs(np.nanmean(r1m, axis=1)))),
+
+physics fingerprint at the end (2000 synthetic vs up to 2000 real validation windows per class)
+  class               res1_sigma_mm_s         res1_acf2   res2_sigma_mm_s  a1_window_mean_a  h1_within_std_mm         pump_duty  x_violation_rate
+  benign       real            1.0780           -0.4915            1.0795            0.1628           23.6748            0.4847            0.0000
+               synt           87.8260           -0.0717          194.9038          143.6945          164.2679            0.5031            0.0240
+  step         real            1.0773           -0.4925            1.0780           19.9957           23.7174            0.5021            0.0000
+               synt           86.5335           -0.0528          195.3275          149.5957          164.0105            0.5034            0.0243
+  ramp         real            1.2626           -0.2071            1.0816          123.4404           18.5292            0.6129            0.0000
+               synt           87.7642           -0.0830          194.3025          145.5513          164.6951            0.5034            0.0236
+  fab_clean    real            0.1852           -0.3636            0.1750            0.0754           23.9443            0.4828            0.0000
+               synt           87.1096           -0.0243          194.9341          147.5898          164.5384            0.5013            0.0238
+  fab_matched  real            1.0839           -0.4900            1.0816            0.1658           23.7620            0.4835            0.0000
+               synt           86.8100           -0.0541          194.3107          143.2761          165.0469            0.5009            0.0239
+  freeze       real            0.6078            0.9935            1.0715          290.6964            0.0000            0.1064            0.0000
+               synt           87.1671           -0.0698          194.1315          149.5960          164.0143            0.5037            0.0236
+  scale        real            1.0177            0.2426            1.0801          182.6575           16.3768            0.6259            0.0000
+               synt           88.8375           -0.0584          194.4923          147.3256          164.6076            0.5013            0.0226
+  replay       real            1.0842           -0.4922            1.0813            0.1667           23.7779            0.4878            0.0000
+               synt           88.9964           -0.0385          194.7617          148.5439          164.2343            0.5005            0.0233
+  generated values outside the training range (normalised, +/-0.5): 0.9996  <- sampling diverged
+
+MLflow run 321678a365694bca84813558ad844362 (phase3-generative); artifact_uri mlflow-artifacts:/3/321678a365694bca84813558ad844362/artifacts
+wrote models/phase3/tabddpm/tabddpm_full_s20261117/generator.pt, normalizer.pkl, synthetic.npz (16000 windows), fingerprint.json; training 9.5 min, sampling 0.7 min

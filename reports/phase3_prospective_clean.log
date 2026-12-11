@@ -1,0 +1,87 @@
+3.6 (b) prospective zero-day test  arms ['none', 'naive', 'interpolated', 'invariant', 'invariant_clean']  seeds [20261123, 20261124, 20261125, 20261126, 20261127]  n_aug 12000  stride 10 s
+training data: corpus v1 train split, all seven families + benign (nothing withheld)
+null: 100 simulated benign days from cache data/processed/phase3_loao_null_s20261123.npz
+evaluation runs (val + test): z1_swat 32  z2_wadi 32  z3_hai 64  z1b_swat_hist 32
+Phase 2 physics arms on the same runs (before harm): z1_swat A 1.00/B 1.00  z2_wadi A 1.00/B 1.00  z3_hai A 1.00/B 1.00  z1b_swat_hist A 0.00/B 0.00
+harm reached in any evaluation run: z1_swat yes  z2_wadi no  z3_hai yes  z1b_swat_hist yes
+training windows: 58322  (0.0 min)
+  arm none done (0.3 min)
+  arm naive done (0.6 min)
+  arm interpolated done (0.9 min)
+  arm invariant done (1.2 min)
+  arm invariant_clean done (1.6 min)
+
+type: z1_swat  (SWaT 2015 attack 1: open MV-101 (tank overflow); 32 evaluation runs; harm reached: yes)
+    none                before harm 0.000  detected 0.969  median delay 1390.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive               before harm 0.000  detected 1.000  median delay 487.5 s  FA test days 2.4  FA real day [1, 2, 0, 1, 0]  (n_aug 11998)
+    interpolated        before harm 1.000  detected 1.000  median delay 12.5 s  FA test days 2.8  FA real day [1, 1, 2, 2, 1]  (n_aug 11998)
+    invariant           before harm 0.019  detected 1.000  median delay 682.0 s  FA test days 3.6  FA real day [2, 1, 2, 3, 3]  (n_aug 12000)
+    invariant_clean     before harm 1.000  detected 1.000  median delay 14.0 s  FA test days 3.0  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+      naive-none                   +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none            +1.000  95 % CI [+1.000, +1.000]
+      invariant-none               +0.019  95 % CI [+0.000, +0.056]
+      invariant_clean-none         +1.000  95 % CI [+1.000, +1.000]
+      interpolated-naive           +1.000  95 % CI [+1.000, +1.000]
+      invariant-naive              +0.019  95 % CI [+0.000, +0.056]
+      invariant_clean-naive        +1.000  95 % CI [+1.000, +1.000]
+      invariant_clean-invariant    +0.981  95 % CI [+0.944, +1.000]
+      gain (3.6 rule): interpolated YES  invariant no  invariant_clean YES
+
+type: z2_wadi  (WADI 2017 attack 2: 1_FIT_001 false reading (normal range); 32 evaluation runs; harm reached: no - before harm = detected)
+    none                before harm 1.000  detected 1.000  median delay 70.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive               before harm 1.000  detected 1.000  median delay 97.5 s  FA test days 2.4  FA real day [1, 2, 0, 1, 0]  (n_aug 11998)
+    interpolated        before harm 1.000  detected 1.000  median delay 17.0 s  FA test days 2.8  FA real day [1, 1, 2, 2, 1]  (n_aug 11998)
+    invariant           before harm 1.000  detected 1.000  median delay 20.0 s  FA test days 3.6  FA real day [2, 1, 2, 3, 3]  (n_aug 12000)
+    invariant_clean     before harm 1.000  detected 1.000  median delay 20.0 s  FA test days 3.0  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+      naive-none                   +0.000  95 % CI [+0.000, +0.000]
+      interpolated-none            +0.000  95 % CI [+0.000, +0.000]
+      invariant-none               +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-none         +0.000  95 % CI [+0.000, +0.000]
+      interpolated-naive           +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive              +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive        +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-invariant    +0.000  95 % CI [+0.000, +0.000]
+      gain (3.6 rule): interpolated no  invariant no  invariant_clean no
+
+type: z3_hai  (HAI 20.07 AP17: LCV01D up/down + LIT01 repeat previous value; 64 evaluation runs; harm reached: yes)
+    none                before harm 0.969  detected 1.000  median delay 50.5 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive               before harm 1.000  detected 1.000  median delay 13.0 s  FA test days 2.4  FA real day [1, 2, 0, 1, 0]  (n_aug 11998)
+    interpolated        before harm 1.000  detected 1.000  median delay 12.0 s  FA test days 2.8  FA real day [1, 1, 2, 2, 1]  (n_aug 11998)
+    invariant           before harm 1.000  detected 1.000  median delay 13.0 s  FA test days 3.6  FA real day [2, 1, 2, 3, 3]  (n_aug 12000)
+    invariant_clean     before harm 1.000  detected 1.000  median delay 13.0 s  FA test days 3.0  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+      naive-none                   +0.031  95 % CI [+0.000, +0.078]
+      interpolated-none            +0.031  95 % CI [+0.000, +0.078]
+      invariant-none               +0.031  95 % CI [+0.000, +0.078]
+      invariant_clean-none         +0.031  95 % CI [+0.000, +0.078]
+      interpolated-naive           +0.000  95 % CI [+0.000, +0.000]
+      invariant-naive              +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive        +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-invariant    +0.000  95 % CI [+0.000, +0.000]
+      gain (3.6 rule): interpolated no  invariant no  invariant_clean no
+
+type: z1b_swat_hist  (sensitivity: Z1 with the historian logging the applied pump; 32 evaluation runs; harm reached: yes)
+    none                before harm 0.031  detected 1.000  median delay 1345.0 s  FA test days 4.0  FA real day [1, 1, 1, 1, 1]  (n_aug 0)
+    naive               before harm 0.000  detected 1.000  median delay 632.5 s  FA test days 2.4  FA real day [1, 2, 0, 1, 0]  (n_aug 11998)
+    interpolated        before harm 0.006  detected 0.981  median delay 1206.0 s  FA test days 2.8  FA real day [1, 1, 2, 2, 1]  (n_aug 11998)
+    invariant           before harm 0.000  detected 1.000  median delay 842.0 s  FA test days 3.6  FA real day [2, 1, 2, 3, 3]  (n_aug 12000)
+    invariant_clean     before harm 0.000  detected 1.000  median delay 854.5 s  FA test days 3.0  FA real day [3, 2, 2, 1, 2]  (n_aug 12000)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+      naive-none                   -0.031  95 % CI [-0.094, +0.000]
+      interpolated-none            -0.025  95 % CI [-0.094, +0.019]
+      invariant-none               -0.031  95 % CI [-0.094, +0.000]
+      invariant_clean-none         -0.031  95 % CI [-0.094, +0.000]
+      interpolated-naive           +0.006  95 % CI [+0.000, +0.019]
+      invariant-naive              +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-naive        +0.000  95 % CI [+0.000, +0.000]
+      invariant_clean-invariant    +0.000  95 % CI [+0.000, +0.000]
+      gain (3.6 rule): interpolated no  invariant no  invariant_clean no
+
+prospective zero-day test (3.6 gain rule);  invariant_clean = post hoc mechanism check, labelled:
+  z1_swat         none 0.000  HEADROOM   gains: interpolated, invariant_clean
+  z2_wadi         none 1.000  (no headroom)   gains: none
+  z3_hai          none 0.969  (no headroom)   gains: none
+  z1b_swat_hist   none 0.031  HEADROOM   gains: none   [sensitivity variant]
+
+wrote reports/phase3_prospective_clean.json  (total 1.6 min)
+MLflow run 82941c25620441f694d43a864ea7ec7d (phase3-generative); artifact_uri mlflow-artifacts:/3/82941c25620441f694d43a864ea7ec7d/artifacts

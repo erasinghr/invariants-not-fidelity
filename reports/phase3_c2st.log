@@ -1,0 +1,67 @@
+real validation windows: benign 2000  step 2000  ramp 2000  fab_clean 2000  fab_matched 2000  freeze 2000  scale 2000  replay 2000
+generators: wgan (16000 windows), tabddpm-skip (16000 windows), tabddpm (16000 windows); gate among ['wgan', 'tabddpm-skip']
+  benign done (0.6 min)
+  step done (1.1 min)
+  ramp done (1.7 min)
+  fab_clean done (2.2 min)
+  fab_matched done (2.7 min)
+  freeze done (3.2 min)
+  scale done (3.9 min)
+  replay done (4.5 min)
+~/miniconda3/envs/cps/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources  # noqa: TID251
+
+C2ST out-of-fold AUC [95 % cluster-bootstrap CI]; PASS = CI lower bound <= 0.5
+
+  generic classifier
+  class                  real val vs real test                            wgan                    tabddpm-skip                         tabddpm
+  benign             0.373 [0.240, 0.526] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  step               0.380 [0.322, 0.445] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  ramp               0.451 [0.404, 0.502] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  fab_clean          0.451 [0.393, 0.511] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  fab_matched        0.498 [0.476, 0.519] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  freeze             0.319 [0.154, 0.510] PASS            1.000 [1.000, 1.000]            0.993 [0.979, 1.000]            1.000 [1.000, 1.000]
+  scale              0.491 [0.452, 0.531] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  replay             0.447 [0.417, 0.478] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+
+  physics classifier
+  class                  real val vs real test                            wgan                    tabddpm-skip                         tabddpm
+  benign             0.379 [0.254, 0.519] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  step               0.415 [0.353, 0.480] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  ramp               0.431 [0.391, 0.476] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  fab_clean          0.560 [0.491, 0.633] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  fab_matched        0.470 [0.444, 0.493] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  freeze             0.374 [0.218, 0.566] PASS            1.000 [1.000, 1.000]            1.000 [0.999, 1.000]            1.000 [1.000, 1.000]
+  scale              0.489 [0.457, 0.522] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+  replay             0.484 [0.452, 0.515] PASS            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]            1.000 [1.000, 1.000]
+
+  most separating physics features (univariate AUC), per generator
+  wgan          benign      sep 0.315  a1_sd 1.0  a2_sd 1.0  x_frac 1.0   at train extreme: h1 0.001 h2 0.0 q12 0.0 q 0.0
+  wgan          step        sep 0.305  a1_sd 1.0  a2_sd 1.0  x_frac 1.0   at train extreme: h1 0.0012 h2 0.0 q12 0.0 q 0.0
+  wgan          ramp        sep 0.282  a2_sd 1.0  x_frac 1.0  res2_sd 0.999   at train extreme: h1 0.0289 h2 0.0009 q12 0.0103 q 0.0044
+  wgan          fab_clean   sep 0.359  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0019 h2 0.0 q12 0.0 q 0.0
+  wgan          fab_matched sep 0.321  a1_sd 1.0  a2_sd 1.0  x_frac 1.0   at train extreme: h1 0.0013 h2 0.0 q12 0.0 q 0.0
+  wgan          freeze      sep 0.226  res1_maxabs 1.0  x_frac 1.0  res1_sd 0.997   at train extreme: h1 0.0108 h2 0.0001 q12 0.7413 q 0.674
+  wgan          scale       sep 0.272  res1_sd 1.0  res2_sd 1.0  res2_maxabs 1.0   at train extreme: h1 0.0025 h2 0.0 q12 0.0029 q 0.0001
+  wgan          replay      sep 0.318  a1_sd 1.0  a2_sd 1.0  x_frac 1.0   at train extreme: h1 0.001 h2 0.0 q12 0.0 q 0.0
+  tabddpm-skip  benign      sep 0.204  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0179 h2 0.0001 q12 0.0719 q 0.1069
+  tabddpm-skip  step        sep 0.219  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0177 h2 0.0013 q12 0.029 q 0.0082
+  tabddpm-skip  ramp        sep 0.181  res2_sd 1.0  res2_maxabs 1.0  a2_sd 1.0   at train extreme: h1 0.0862 h2 0.0131 q12 0.238 q 0.0524
+  tabddpm-skip  fab_clean   sep 0.291  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0209 h2 0.0001 q12 0.0774 q 0.1119
+  tabddpm-skip  fab_matched sep 0.206  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.018 h2 0.0001 q12 0.0702 q 0.108
+  tabddpm-skip  freeze      sep 0.234  res1_sd 1.0  res1_maxabs 1.0  res1_acf2 0.0   at train extreme: h1 0.1057 h2 0.0051 q12 0.924 q 0.8253
+  tabddpm-skip  scale       sep 0.224  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0193 h2 0.0145 q12 0.1813 q 0.0497
+  tabddpm-skip  replay      sep 0.203  res1_sd 1.0  res1_maxabs 1.0  res2_sd 1.0   at train extreme: h1 0.0185 h2 0.0001 q12 0.0723 q 0.1084
+  tabddpm       benign      sep 0.235  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9996 h2 0.4997 q12 0.9998 q 0.9999
+  tabddpm       step        sep 0.232  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9996 h2 0.5019 q12 0.9998 q 0.9999
+  tabddpm       ramp        sep 0.218  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9997 h2 0.5032 q12 0.9999 q 0.9997
+  tabddpm       fab_clean   sep 0.281  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9997 h2 0.4988 q12 0.9998 q 0.9999
+  tabddpm       fab_matched sep 0.231  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9997 h2 0.5007 q12 0.9998 q 0.9999
+  tabddpm       freeze      sep 0.271  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9998 h2 0.5013 q12 0.9998 q 0.9998
+  tabddpm       scale       sep 0.222  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9997 h2 0.4996 q12 0.9998 q 0.9998
+  tabddpm       replay      sep 0.233  a1_sd 1.0  a2_sd 1.0  pump_switches 1.0   at train extreme: h1 0.9997 h2 0.5003 q12 0.9998 q 0.9998
+
+  gate (lower physics-aware AUC): benign -> tabddpm-skip, step -> tabddpm-skip, ramp -> tabddpm-skip, fab_clean -> tabddpm-skip, fab_matched -> tabddpm-skip, freeze -> tabddpm-skip, scale -> tabddpm-skip, replay -> tabddpm-skip
+
+MLflow run c06ae01f96684bc3b68770af70b420f9 (phase3-generative)
+wrote reports/phase3_c2st.json; 4.5 min

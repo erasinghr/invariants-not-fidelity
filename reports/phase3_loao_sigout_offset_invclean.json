@@ -1,0 +1,1570 @@
+{
+  "step": "3.6 leave-one-attack-out - diagnostic, withheld together: step,ramp,scale,freeze",
+  "withhold": [
+    "step",
+    "ramp",
+    "scale",
+    "freeze"
+  ],
+  "created_utc": "2026-11-28T12:29:50+00:00",
+  "git_head": "48c14b9",
+  "config_md5": "68f99cc95646dfa43a75a284f6917fd6",
+  "design": {
+    "detector": "HistGradientBoostingClassifier(max_iter=200, lr=0.1, class_weight=balanced, early_stopping=False) on 17 physics features, benign vs attack",
+    "arms": [
+      "none",
+      "naive",
+      "oracle",
+      "invariant",
+      "invariant_clean"
+    ],
+    "seeds": [
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127
+    ],
+    "n_aug": 12000,
+    "stride_s": 10,
+    "far_per_day": 1.0,
+    "null": {
+      "days": 100,
+      "seed": 20261123,
+      "stride": 10,
+      "config_md5": "68f99cc95646dfa43a75a284f6917fd6"
+    },
+    "boot": 2000,
+    "gate_dirs": {
+      "benign": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "step": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "ramp": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "fab_clean": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "fab_matched": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "freeze": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "scale": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117",
+      "replay": "models/phase3/tabddpm/tabddpm-skip_{tag}_s20261117"
+    },
+    "vae_dir": "models/phase3/vae/vae2_{tag}_s20261117",
+    "extra_corpus": "data/processed/phase3_corpus_x1",
+    "primary_metric": "detected before harm",
+    "detectable": [
+      "step",
+      "ramp",
+      "fab_clean",
+      "freeze",
+      "scale"
+    ],
+    "negative_control": "fab_matched"
+  },
+  "physics_arms_same_runs": {
+    "step": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "ramp": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "fab_clean": {
+      "A": {
+        "detected": 0.0,
+        "before_harm": 0.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "fab_matched": {
+      "A": {
+        "detected": 0.0781,
+        "before_harm": 0.0
+      },
+      "B": {
+        "detected": 0.0625,
+        "before_harm": 0.0
+      }
+    },
+    "freeze": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "scale": {
+      "A": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      },
+      "B": {
+        "detected": 1.0,
+        "before_harm": 1.0
+      }
+    },
+    "replay": {
+      "A": {
+        "detected": 0.1094,
+        "before_harm": 0.0156
+      },
+      "B": {
+        "detected": 0.0781,
+        "before_harm": 0.0156
+      }
+    }
+  },
+  "folds": {
+    "step": {
+      "known": [
+        "fab_clean",
+        "fab_matched",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "fab_clean": 8000,
+        "fab_matched": 8000,
+        "replay": 8000
+      },
+      "eval_runs": 32,
+      "eval_rungs": [
+        "R0-step"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.0938,
+          "detected_rate": 0.0938,
+          "before_harm_rate_per_seed": [
+            0.0938,
+            0.0938,
+            0.0938,
+            0.0938,
+            0.0938
+          ],
+          "median_delay_s": 1769.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0001,
+            "share_inflow_pump_violated": 0.0013,
+            "mean_abs_a1_mm": 7.49
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 5.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            3.1389,
+            3.4338,
+            3.1759,
+            3.0556,
+            3.4867
+          ],
+          "fa_test_benign_days_per_seed": [
+            3,
+            3,
+            1,
+            3,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            3,
+            4,
+            4,
+            5,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 4,
+            "ci95": [
+              1.08,
+              10.24
+            ],
+            "consistent": false
+          }
+        },
+        "oracle": {
+          "n_aug": 6136,
+          "aug_diagnostics": {
+            "n": 6136,
+            "share_res1_sd_below_0p5": 0.0,
+            "share_inflow_pump_violated": 0.0007,
+            "mean_abs_a1_mm": 19.99
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 61.5,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            7.9666,
+            7.9666,
+            7.9666,
+            7.9666,
+            7.9666
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "invariant": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.031,
+            "share_inflow_pump_violated": 0.1688,
+            "mean_abs_a1_mm": 5.71
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 5.0,
+          "pre_onset_fa_share": 0.0125,
+          "threshold_per_seed": [
+            4.7641,
+            4.7881,
+            6.3194,
+            5.9913,
+            6.1903
+          ],
+          "fa_test_benign_days_per_seed": [
+            7,
+            6,
+            4,
+            3,
+            5
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "invariant_clean": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0307,
+            "share_inflow_pump_violated": 0.167,
+            "mean_abs_a1_mm": 5.29
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 8.0,
+          "pre_onset_fa_share": 0.0312,
+          "threshold_per_seed": [
+            6.1736,
+            5.9745,
+            4.9356,
+            5.7767,
+            6.6269
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            7,
+            7,
+            4,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "naive-none_detected": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "oracle-none": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "invariant-none": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "invariant-none_detected": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "invariant_clean-none": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "invariant_clean-none_detected": {
+          "diff": 0.9062,
+          "ci95": [
+            0.8125,
+            1.0
+          ]
+        },
+        "invariant_clean-invariant": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant_clean-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.0938,
+        "no_headroom": false
+      },
+      "gain": {
+        "invariant": false,
+        "invariant_clean": false
+      }
+    },
+    "ramp": {
+      "known": [
+        "fab_clean",
+        "fab_matched",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "fab_clean": 8000,
+        "fab_matched": 8000,
+        "replay": 8000
+      },
+      "eval_runs": 64,
+      "eval_rungs": [
+        "R1-creep",
+        "R1-drift"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.0,
+          "detected_rate": 0.0156,
+          "before_harm_rate_per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_delay_s": 2815.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0001,
+            "share_inflow_pump_violated": 0.0011,
+            "mean_abs_a1_mm": 7.49
+          },
+          "before_harm_rate": 0.6906,
+          "detected_rate": 0.6906,
+          "before_harm_rate_per_seed": [
+            0.9062,
+            0.6406,
+            0.5469,
+            0.6875,
+            0.6719
+          ],
+          "median_delay_s": 45.0,
+          "pre_onset_fa_share": 0.0031,
+          "threshold_per_seed": [
+            3.1164,
+            3.5989,
+            3.4498,
+            3.2533,
+            3.2934
+          ],
+          "fa_test_benign_days_per_seed": [
+            3,
+            3,
+            4,
+            3,
+            3
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            0,
+            5,
+            5,
+            4
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 4,
+            "ci95": [
+              1.08,
+              10.24
+            ],
+            "consistent": false
+          }
+        },
+        "oracle": {
+          "n_aug": 8000,
+          "aug_diagnostics": {
+            "n": 8000,
+            "share_res1_sd_below_0p5": 0.0461,
+            "share_inflow_pump_violated": 0.0009,
+            "mean_abs_a1_mm": 122.19
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 78.5,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            2.9684,
+            2.9684,
+            2.9684,
+            2.9684,
+            2.9684
+          ],
+          "fa_test_benign_days_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        },
+        "invariant": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0335,
+            "share_inflow_pump_violated": 0.1639,
+            "mean_abs_a1_mm": 6.0
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 77.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            5.8878,
+            5.7441,
+            4.636,
+            5.2442,
+            5.0665
+          ],
+          "fa_test_benign_days_per_seed": [
+            7,
+            6,
+            5,
+            4,
+            6
+          ],
+          "fa_real_day_per_seed": [
+            2,
+            0,
+            2,
+            0,
+            2
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 2,
+            "ci95": [
+              0.22,
+              7.22
+            ],
+            "consistent": true
+          }
+        },
+        "invariant_clean": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0323,
+            "share_inflow_pump_violated": 0.1628,
+            "mean_abs_a1_mm": 6.43
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 75.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            6.5432,
+            5.5306,
+            6.1814,
+            5.0947,
+            4.5184
+          ],
+          "fa_test_benign_days_per_seed": [
+            5,
+            6,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            3,
+            0,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": 0.6906,
+          "ci95": [
+            0.6031,
+            0.7781
+          ]
+        },
+        "naive-none_detected": {
+          "diff": 0.675,
+          "ci95": [
+            0.5906,
+            0.7688
+          ]
+        },
+        "oracle-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.9844,
+          "ci95": [
+            0.9531,
+            1.0
+          ]
+        },
+        "invariant-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant-none_detected": {
+          "diff": 0.9844,
+          "ci95": [
+            0.9531,
+            1.0
+          ]
+        },
+        "invariant_clean-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant_clean-none_detected": {
+          "diff": 0.9844,
+          "ci95": [
+            0.9531,
+            1.0
+          ]
+        },
+        "invariant_clean-invariant": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant-naive": {
+          "diff": 0.3094,
+          "ci95": [
+            0.2219,
+            0.3969
+          ]
+        },
+        "invariant_clean-naive": {
+          "diff": 0.3094,
+          "ci95": [
+            0.2219,
+            0.3969
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.0,
+        "no_headroom": false
+      },
+      "gain": {
+        "invariant": true,
+        "invariant_clean": true
+      }
+    },
+    "scale": {
+      "known": [
+        "fab_clean",
+        "fab_matched",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "fab_clean": 8000,
+        "fab_matched": 8000,
+        "replay": 8000
+      },
+      "eval_runs": 32,
+      "eval_rungs": [
+        "P3-scale"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.0,
+          "detected_rate": 0.0312,
+          "before_harm_rate_per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_delay_s": 2865.0,
+          "pre_onset_fa_share": 0.0312,
+          "threshold_per_seed": [
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0003,
+            "share_inflow_pump_violated": 0.0009,
+            "mean_abs_a1_mm": 7.47
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 42.0,
+          "pre_onset_fa_share": 0.0063,
+          "threshold_per_seed": [
+            3.5658,
+            3.5438,
+            3.46,
+            3.2476,
+            3.1445
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            3,
+            2,
+            2,
+            1
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            2,
+            1,
+            4,
+            3
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 2,
+            "ci95": [
+              0.22,
+              7.22
+            ],
+            "consistent": true
+          }
+        },
+        "oracle": {
+          "n_aug": 6100,
+          "aug_diagnostics": {
+            "n": 6100,
+            "share_res1_sd_below_0p5": 0.0025,
+            "share_inflow_pump_violated": 0.001,
+            "mean_abs_a1_mm": 182.94
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 132.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            7.9319,
+            7.9319,
+            7.9319,
+            7.9319,
+            7.9319
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 2,
+            "ci95": [
+              0.22,
+              7.22
+            ],
+            "consistent": true
+          }
+        },
+        "invariant": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0329,
+            "share_inflow_pump_violated": 0.1643,
+            "mean_abs_a1_mm": 5.77
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 26.0,
+          "pre_onset_fa_share": 0.0375,
+          "threshold_per_seed": [
+            6.0108,
+            6.3341,
+            5.2147,
+            5.244,
+            5.4152
+          ],
+          "fa_test_benign_days_per_seed": [
+            3,
+            7,
+            5,
+            5,
+            5
+          ],
+          "fa_real_day_per_seed": [
+            2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "invariant_clean": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0292,
+            "share_inflow_pump_violated": 0.1637,
+            "mean_abs_a1_mm": 5.92
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 30.5,
+          "pre_onset_fa_share": 0.0437,
+          "threshold_per_seed": [
+            5.757,
+            5.5748,
+            5.2778,
+            5.1776,
+            6.3221
+          ],
+          "fa_test_benign_days_per_seed": [
+            6,
+            3,
+            5,
+            6,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "naive-none_detected": {
+          "diff": 0.9688,
+          "ci95": [
+            0.9062,
+            1.0
+          ]
+        },
+        "oracle-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.9688,
+          "ci95": [
+            0.9062,
+            1.0
+          ]
+        },
+        "invariant-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant-none_detected": {
+          "diff": 0.9688,
+          "ci95": [
+            0.9062,
+            1.0
+          ]
+        },
+        "invariant_clean-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant_clean-none_detected": {
+          "diff": 0.9688,
+          "ci95": [
+            0.9062,
+            1.0
+          ]
+        },
+        "invariant_clean-invariant": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant_clean-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.0,
+        "no_headroom": false
+      },
+      "gain": {
+        "invariant": false,
+        "invariant_clean": false
+      }
+    },
+    "freeze": {
+      "known": [
+        "fab_clean",
+        "fab_matched",
+        "replay"
+      ],
+      "train_counts": {
+        "benign": 8000,
+        "fab_clean": 8000,
+        "fab_matched": 8000,
+        "replay": 8000
+      },
+      "eval_runs": 32,
+      "eval_rungs": [
+        "P3-freeze"
+      ],
+      "arms": {
+        "none": {
+          "n_aug": 0,
+          "aug_diagnostics": null,
+          "before_harm_rate": 0.0,
+          "detected_rate": 0.6875,
+          "before_harm_rate_per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_delay_s": 2295.0,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271,
+            7.9271
+          ],
+          "fa_test_benign_days_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "naive": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0001,
+            "share_inflow_pump_violated": 0.001,
+            "mean_abs_a1_mm": 7.46
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 9.5,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            3.3127,
+            3.4608,
+            3.3354,
+            2.9438,
+            3.3883
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            2,
+            4,
+            3,
+            2
+          ],
+          "fa_real_day_per_seed": [
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 2,
+            "ci95": [
+              0.22,
+              7.22
+            ],
+            "consistent": true
+          }
+        },
+        "oracle": {
+          "n_aug": 6086,
+          "aug_diagnostics": {
+            "n": 6086,
+            "share_res1_sd_below_0p5": 0.9929,
+            "share_inflow_pump_violated": 0.0,
+            "mean_abs_a1_mm": 287.78
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 15.0,
+          "pre_onset_fa_share": 0.0312,
+          "threshold_per_seed": [
+            2.6895,
+            2.6895,
+            2.6895,
+            2.6895,
+            2.6895
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 2,
+            "ci95": [
+              0.22,
+              7.22
+            ],
+            "consistent": true
+          }
+        },
+        "invariant": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0314,
+            "share_inflow_pump_violated": 0.1737,
+            "mean_abs_a1_mm": 5.93
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 11.5,
+          "pre_onset_fa_share": 0.0,
+          "threshold_per_seed": [
+            4.7512,
+            5.6261,
+            4.4642,
+            5.5484,
+            5.0459
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            5,
+            8,
+            7,
+            6
+          ],
+          "fa_real_day_per_seed": [
+            0,
+            1,
+            0,
+            1,
+            3
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 1,
+            "ci95": [
+              0.01,
+              5.56
+            ],
+            "consistent": true
+          }
+        },
+        "invariant_clean": {
+          "n_aug": 12000,
+          "aug_diagnostics": {
+            "n": 12000,
+            "share_res1_sd_below_0p5": 0.0301,
+            "share_inflow_pump_violated": 0.1635,
+            "mean_abs_a1_mm": 5.85
+          },
+          "before_harm_rate": 1.0,
+          "detected_rate": 1.0,
+          "before_harm_rate_per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 10.0,
+          "pre_onset_fa_share": 0.0063,
+          "threshold_per_seed": [
+            6.1513,
+            5.6413,
+            5.8863,
+            4.5542,
+            5.2488
+          ],
+          "fa_test_benign_days_per_seed": [
+            4,
+            3,
+            3,
+            8,
+            4
+          ],
+          "fa_real_day_per_seed": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "real_day": {
+            "hours": 23.97,
+            "expected": 0.999,
+            "median": 0,
+            "ci95": [
+              0.0,
+              3.67
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "contrasts": {
+        "naive-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "naive-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        },
+        "oracle-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        },
+        "invariant-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        },
+        "invariant_clean-none": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "invariant_clean-none_detected": {
+          "diff": 0.3125,
+          "ci95": [
+            0.1562,
+            0.4688
+          ]
+        },
+        "invariant_clean-invariant": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "invariant_clean-naive": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "headroom": {
+        "none_before_harm": 0.0,
+        "no_headroom": false
+      },
+      "gain": {
+        "invariant": false,
+        "invariant_clean": false
+      }
+    }
+  },
+  "gains": {
+    "step": [],
+    "ramp": [
+      "invariant",
+      "invariant_clean"
+    ],
+    "scale": [],
+    "freeze": []
+  },
+  "verdict": "POSITIVE: gain on ramp (invariant/invariant_clean)",
+  "runtime_min": 5.2
+}
